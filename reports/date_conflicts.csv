@@ -1,0 +1,163 @@
+qid,label,n_raw_rows,birth_candidates,birth_canonical,birth_conflict,death_candidates,death_canonical,death_conflict
+Q100742,Hilde Mangold,2,20 October 1898,20 October 1898,none,4 September 1924 | 7 December 1924,4 September 1924,hard
+Q101421579,Jacques Ricard,2,6 August 1929,6 August 1929,none,28 December 2018 | 29 December 2018,28 December 2018,hard
+Q102079974,Raymond Coppinger,2,1 January 1937,1 January 1937,none,1 January 2017 | 14 August 2017,14 August 2017,precision
+Q102600,Marguerite Vogt,2,13 February 1913 | 19 February 1913,13 February 1913,hard,6 July 2007,6 July 2007,none
+Q1056671,Tivadar Huzella,2,10 June 1886,10 June 1886,none,1 January 1951 | 11 July 1950,11 July 1950,hard
+Q106786113,Robert Arnold Wardle,2,1 January 1890,1 January 1890,none,1 January 1974 | 2 January 1974,2 January 1974,precision
+Q1095376,Clarence Birdseye,2,9 December 1886,9 December 1886,none,7 October 1956 | 9 October 1956,7 October 1956,hard
+Q11094344,Zhu Xi,2,1 January 1900 | 13 September 1900,13 September 1900,precision,24 July 1962,24 July 1962,none
+Q111398029,Alan McHughen,2,1 January 1954 | 13 April 1954,13 April 1954,precision,,,none
+Q111515498,Fan Pengfei,2,1 January 1993 | 15 February 1992,15 February 1992,hard,,,none
+Q112142,Ignaz Schiffermüller,2,2 November 1727 | 2 October 1727,2 October 1727,hard,21 June 1806,21 June 1806,none
+Q112377180,John Paul,2,1 January 1922,1 January 1922,none,1 January 1994 | 27 June 1994,27 June 1994,precision
+Q11247819,Lewis Victor Heilbrunn,2,24 January 1892,24 January 1892,none,1 October 1959 | 24 October 1959,1 October 1959,hard
+Q11248245,Devra G. Kleiman,2,15 November 1942,15 November 1942,none,10 May 2010 | 29 April 2010,29 April 2010,hard
+Q11256023,Kyrre Lekve,2,1 January 1968 | 11 March 1968,11 March 1968,precision,,,none
+Q112876071,Frederick Wilson,4,1 January 1816 | 1 January 1817,1 January 1816,hard,1 January 1883 | 24 July 1883,24 July 1883,precision
+Q113176,Vasily Zuyev,9,1 January 1754 | 12 January 1752 | 12 January 1754,12 January 1752,hard,18 January 1794 | 7 January 1794 | 8 January 1794,7 January 1794,hard
+Q11708774,Heinrich Röntgen,2,1 January 1787,1 January 1787,none,1 January 1811 | 1 January 1813,1 January 1811,hard
+Q11955159,William Bowles,2,1 January 1705 | 1 January 1714,1 January 1705,hard,25 August 1780,25 August 1780,none
+Q120664,Nikolay Danilevsky,2,10 December 1822 | 16 December 1822,10 December 1822,hard,19 November 1885,19 November 1885,none
+Q121084,Paul Lindner,2,24 April 1861,24 April 1861,none,1 January 1944 | 1 January 1945,1 January 1944,hard
+Q12115151,Leonid Krushinsky,2,16 June 1911 | 3 June 1911,3 June 1911,hard,25 May 1984,25 May 1984,none
+Q12291098,Porfiry Ivanovich Bakhmetiev,2,9 March 1860,9 March 1860,none,21 September 1913 | 27 October 1913,21 September 1913,hard
+Q123920,Alexandre Yersin,2,22 September 1863,22 September 1863,none,1 March 1943 | 28 February 1943,28 February 1943,hard
+Q13382831,Peter Tompkins,2,19 April 1919,19 April 1919,none,23 January 2007 | 24 January 2007,23 January 2007,hard
+Q1395048,Miroslav Holub,2,13 September 1923,13 September 1923,none,13 July 1998 | 14 July 1998,13 July 1998,hard
+Q15301484,Karl Grünberg,2,12 February 1878,12 February 1878,none,1 January 1921 | 1 January 1931,1 January 1921,hard
+Q15434548,Raymond Fredric Dasmann,2,1 January 1919,1 January 1919,none,2 November 2002 | 5 November 2002,2 November 2002,hard
+Q15452410,Neville Coleman,2,1 January 1938,1 January 1938,none,4 May 2012 | 5 May 2012,4 May 2012,hard
+Q1554056,Guillermo Soberón Acevedo,2,1 January 1929 | 29 December 1925,29 December 1925,hard,12 October 2020,12 October 2020,none
+Q1555418,Gustavus Augustus Eisen,2,2 August 1847,2 August 1847,none,29 October 1940 | 6 October 1940,6 October 1940,hard
+Q16873131,Muriel Bristol,2,1 January 1888 | 21 April 1888,21 April 1888,precision,15 March 1950,15 March 1950,none
+Q16982543,Claire Van Ummersen,2,1 January 2000 | 28 July 1935,28 July 1935,hard,29 September 2021,29 September 2021,none
+Q1706256,Zhou Jianren,4,1 January 1888 | 12 November 1888,12 November 1888,precision,1 January 1984 | 29 July 1984,29 July 1984,precision
+Q1809834,Thomas S. Savage,2,7 June 1804,7 June 1804,none,27 December 1880 | 29 December 1880,27 December 1880,hard
+Q18166752,Maria Prokhorova,2,20 July 1901 | 20 July 1903,20 July 1901,hard,1 January 1993,1 January 1993,none
+Q1858840,Roman Kozłowski,2,1 February 1889 | 1 January 1899,1 February 1889,hard,2 May 1977,2 May 1977,none
+Q1908840,Matilda Moldenhauer Brooks,2,1 January 1888 | 1 January 1890,1 January 1888,hard,1 January 1981,1 January 1981,none
+Q19663661,E. Barton Worthington,2,1 January 1905,1 January 1905,none,14 December 2001 | 14 October 2001,14 October 2001,hard
+Q19803027,Patricia G. Gensel,2,1 January 1944 | 18 March 1944,18 March 1944,precision,,,none
+Q19909431,Margarit Ter-Minasyan,2,16 May 1910 | 6 June 1910,16 May 1910,hard,9 April 1995,9 April 1995,none
+Q2000017,Jonathan A. Eisen,2,1 January 1967 | 31 August 1968,31 August 1968,hard,,,none
+Q2040102,Stephan Angeloff,2,28 February 1878 | 4 February 1876,4 February 1876,hard,1 October 1964,1 October 1964,none
+Q2075817,Petrus Houttuyn,2,18 June 1648,18 June 1648,none,10 January 1709 | 11 January 1709,10 January 1709,hard
+Q21329086,Werner G. Krebs,2,1 January 1977 | 1 January 2000,1 January 1977,hard,,,none
+Q21595,Edwin Grant Conklin,2,24 November 1863,24 November 1863,none,20 November 1952 | 21 November 1952,20 November 1952,hard
+Q21664985,Magda Staudinger,2,12 August 1902 | 17 August 1902,12 August 1902,hard,21 April 1997,21 April 1997,none
+Q22003935,David W. Deamer,2,21 April 1939 | 21 May 1939,21 April 1939,hard,,,none
+Q221785,Eugen von Keyserling,2,22 March 1832 | 3 April 1832,22 March 1832,hard,4 April 1889,4 April 1889,none
+Q233943,Albert Claude,4,21 August 1899 | 23 August 1898 | 24 August 1898 | 24 August 1899,23 August 1898,hard,22 May 1983,22 May 1983,none
+Q2347952,Aleksandr Kondratov,4,3 October 1937 | 3 September 1937,3 September 1937,hard,1 April 1993 | 16 April 1993,1 April 1993,hard
+Q24005990,Paul Kellam,2,1 January 1965 | 13 September 1965,13 September 1965,precision,,,none
+Q2414255,Nadine Dupérré,2,1 January 1970 | 1 January 1974,1 January 1970,hard,,,none
+Q24203557,George Alfred Baitsell,2,1 January 1885,1 January 1885,none,1 September 1971 | 24 September 1971,1 September 1971,hard
+Q2441886,Wacław Berent,3,28 September 1873,28 September 1873,none,19 November 1940 | 20 November 1940 | 22 November 1940,19 November 1940,hard
+Q24804686,Michel C. Nussenzweig,2,1 January 2000 | 10 February 1955,10 February 1955,hard,,,none
+Q252315,Andrey A. Fedorov,2,1 January 1908 | 30 October 1908,30 October 1908,precision,5 March 1987,5 March 1987,none
+Q25497116,Ron Milo,2,1 January 1975 | 11 February 1975,11 February 1975,precision,,,none
+Q2626402,Peter Lesgaft,2,20 September 1837 | 3 October 1837,20 September 1837,hard,11 December 1909,11 December 1909,none
+Q26400295,Mariana Meerhoff,2,15 June 1975 | 17 June 1975,15 June 1975,hard,,,none
+Q271648,Marianne North,2,1 January 1830 | 24 October 1831,24 October 1831,hard,30 August 1890,30 August 1890,none
+Q27709588,Margaret Howell Mitchell,2,28 October 1901,28 October 1901,none,1 January 1988 | 3 October 1988,3 October 1988,precision
+Q27928730,Harrison Garman,2,27 December 1856 | 27 December 1858,27 December 1856,hard,7 August 1944,7 August 1944,none
+Q27978760,Mary Noble,2,23 February 1911,23 February 1911,none,1 July 2002 | 20 July 2002,1 July 2002,hard
+Q2820071,Aaron Louis Treadwell,2,23 December 1866,23 December 1866,none,1 January 1947 | 23 June 1947,23 June 1947,precision
+Q2833389,Alexandre Noël Charles Acloque,2,12 January 1871,12 January 1871,none,1 January 1908 | 1 January 1941,1 January 1908,hard
+Q2835081,Alfred François Donné,2,13 September 1801,13 September 1801,none,16 March 1878 | 7 March 1878,7 March 1878,hard
+Q2861855,Armand Frappier,2,26 November 1904,26 November 1904,none,17 December 1991 | 18 December 1991,17 December 1991,hard
+Q2871111,Auguste Chaillou,2,21 August 1866,21 August 1866,none,23 April 1915 | 24 April 1915,23 April 1915,hard
+Q293497,Al-Jahiz,2,1 January 0775,1 January 0775,none,1 December 0868 | 1 January 0869,1 December 0868,hard
+Q3054679,Enrique La Marca,2,1 January 1950 | 1 January 1953,1 January 1950,hard,,,none
+Q3081109,Gustav Heynhold,4,1 August 1798 | 1 January 1800,1 August 1798,hard,1 January 1860 | 25 May 1862,25 May 1862,hard
+Q32040785,Joseph Louis Renaut,2,7 December 1844,7 December 1844,none,25 December 1917 | 26 December 1917,25 December 1917,hard
+Q3372851,Paulus Edward Pieris Deraniyagala,2,1 January 1900 | 8 May 1900,8 May 1900,precision,1 December 1976,1 December 1976,none
+Q3395388,Polly Matzinger,2,1 January 1947 | 21 July 1947,21 July 1947,precision,,,none
+Q3506376,Szymon Syrski,2,24 October 1824 | 24 October 1829,24 October 1824,hard,13 January 1882,13 January 1882,none
+Q3507685,Vlasta Kálalová,2,26 October 1896,26 October 1896,none,14 February 1971 | 15 February 1971,14 February 1971,hard
+Q35496789,Aleksandr Promptov,4,1 January 1898 | 27 June 1898,27 June 1898,precision,1 January 1948 | 11 November 1948,11 November 1948,precision
+Q3563668,Ioan Cantacuzino,2,13 November 1863 | 25 November 1863,13 November 1863,hard,14 January 1934,14 January 1934,none
+Q3568625,William Franklin Blair,2,25 June 1912,25 June 1912,none,9 February 1984 | 9 February 1985,9 February 1984,hard
+Q36597187,James Joseph Pojar,2,1 January 1948 | 12 January 1948,12 January 1948,precision,,,none
+Q376244,Benedykt Dybowski,2,12 May 1833 | 30 January 1833,30 January 1833,hard,31 January 1930,31 January 1930,none
+Q4003369,Umberto D'Ancona,2,9 May 1896,9 May 1896,none,24 August 1964 | 25 August 1964,24 August 1964,hard
+Q4059029,Murat Aytkhozhin,2,29 July 1939 | 29 June 1939,29 June 1939,hard,19 December 1987,19 December 1987,none
+Q4059559,Igor Akimushkin,2,1 March 1929 | 1 May 1929,1 March 1929,hard,1 January 1993,1 January 1993,none
+Q4062466,Sos Alikhanian,2,7 December 1906 | 9 December 1906,7 December 1906,hard,26 January 1985,26 January 1985,none
+Q4082454,Andrey Belozersky,2,16 August 1905 | 29 August 1905,16 August 1905,hard,31 December 1972,31 December 1972,none
+Q4184439,Philipp Adamovich Zaitzev,2,26 March 1877,26 March 1877,none,10 June 1957 | 20 July 1957,10 June 1957,hard
+Q42561388,Morton John Elrod,4,1 January 1863 | 27 April 1863,27 April 1863,precision,1 January 1953 | 19 January 1953,19 January 1953,precision
+Q42969372,Florence Peebles,2,3 June 1874,3 June 1874,none,1 December 1956 | 1 January 1956,1 December 1956,precision
+Q4302303,August Morawitz,2,22 August 1837,22 August 1837,none,1 January 1898 | 16 September 1897,16 September 1897,hard
+Q4340766,Lev V. Oshanin,4,7 March 1884 | 9 March 1884,7 March 1884,hard,12 January 1962 | 9 January 1962,9 January 1962,hard
+Q4360385,Franz Petrak,2,9 October 1886,9 October 1886,none,1 January 1973 | 9 October 1973,9 October 1973,precision
+Q4376750,Isaak Prezent,3,1 January 1902 | 15 September 1902 | 28 September 1902,15 September 1902,hard,6 January 1969,6 January 1969,none
+Q4468779,Boris Uvarov,2,3 November 1886 | 5 November 1888,3 November 1886,hard,18 March 1970,18 March 1970,none
+Q4495695,Anna Kharadze,2,30 November 1905,30 November 1905,none,20 June 1971 | 20 June 1977,20 June 1971,hard
+Q472232,Robert Kerr,2,1 January 1755 | 20 October 1757,20 October 1757,hard,11 October 1813,11 October 1813,none
+Q472470,William Elford Leach,2,2 February 1790,2 February 1790,none,25 August 1836 | 26 August 1836,25 August 1836,hard
+Q4795230,Cara Santa Maria,2,19 October 1982 | 19 October 1983,19 October 1982,hard,,,none
+Q4800056,Arthur R. Marshall,2,2 March 1919,2 March 1919,none,1 February 1985 | 18 February 1985,1 February 1985,hard
+Q4964005,Brian Heap,2,1 February 1935 | 27 February 1935,1 February 1935,hard,,,none
+Q50226882,Ernesto Medina,2,27 July 1938 | 27 June 1938,27 June 1938,hard,,,none
+Q5132954,Clifford Grobstein,4,1 January 1916 | 20 July 1916,20 July 1916,precision,1 January 1998 | 6 September 1998,6 September 1998,precision
+Q521729,Cheikh Anta Diop,4,23 December 1933 | 29 December 1923,29 December 1923,hard,1 February 1986 | 7 February 1986,1 February 1986,hard
+Q5234103,David Geyer,2,6 November 1855,6 November 1855,none,6 April 1932 | 6 November 1932,6 April 1932,hard
+Q533632,E. B. Ford,2,23 April 1901,23 April 1901,none,21 January 1988 | 22 January 1986,22 January 1986,hard
+Q5340636,Eduardo H. Rapoport,2,3 July 1927,3 July 1927,none,15 May 2017 | 16 May 2017,15 May 2017,hard
+Q536945,Francis Buchanan-Hamilton,2,15 February 1762,15 February 1762,none,14 June 1829 | 15 June 1829,14 June 1829,hard
+Q542811,Marcella Boveri,2,7 October 1863,7 October 1863,none,24 October 1950 | 25 October 1950,24 October 1950,hard
+Q5460898,Florentina Mosora,2,7 January 1940,7 January 1940,none,1 February 1996 | 2 February 1996,1 February 1996,hard
+Q55072516,Christian Friedrich Schwaegrichen,2,16 September 1775 | 19 September 1775,16 September 1775,hard,2 May 1853,2 May 1853,none
+Q5515599,Gabriel Dover,2,1 April 2018 | 1 January 1937,1 April 2018,hard,1 April 2018,1 April 2018,none
+Q555277,Aleksandr Fomin,2,1 January 1869 | 14 May 1867,14 May 1867,hard,16 October 1935,16 October 1935,none
+Q5617062,Jean Danysz,2,24 November 1860,24 November 1860,none,14 December 1928 | 14 January 1928,14 January 1928,hard
+Q56255549,"Frank A. Brown, Jr.",2,30 August 1908,30 August 1908,none,17 June 1983 | 19 May 1983,19 May 1983,hard
+Q56282976,Cornelius van der Horst,2,11 May 1889,11 May 1889,none,10 October 1951 | 11 October 1951,10 October 1951,hard
+Q5661188,Harold J. Brodie,2,3 December 1907,3 December 1907,none,20 March 1989 | 23 March 1989,20 March 1989,hard
+Q56752566,Jean-François Gariépy,2,1 January 1984 | 12 April 1984,12 April 1984,precision,,,none
+Q57099231,Geoffrey Michael Gadd,3,1 January 1954 | 1 July 1954 | 15 July 1954,1 July 1954,hard,,,none
+Q57325664,James Watt Mavor,2,1 January 1883 | 13 December 1883,13 December 1883,precision,1 January 1963,1 January 1963,none
+Q5825704,Valdar Jaanusson,2,1 January 1923 | 30 June 1923,30 June 1923,precision,28 August 1999,28 August 1999,none
+Q5894416,Henri Ferdinand Van Heurck,4,1 January 1838 | 28 August 1838,28 August 1838,precision,1 January 1909 | 13 March 1909,13 March 1909,precision
+Q595066,Philibert Commerson,2,18 November 1727,18 November 1727,none,13 April 1773 | 13 March 1773,13 March 1773,hard
+Q59779549,Harold Hamilton,4,1 January 1885 | 2 February 1885,2 February 1885,precision,1 January 1937 | 31 December 1937,31 December 1937,precision
+Q6067115,Paul B. Weisz,2,1 January 1921 | 2 July 1919,2 July 1919,hard,25 September 2012,25 September 2012,none
+Q6120161,Jacqueline McGlade,2,30 May 1955 | 31 May 1955,30 May 1955,hard,,,none
+Q64550,Walter M. Elsasser,2,20 April 1904 | 20 March 1904,20 March 1904,hard,14 October 1991,14 October 1991,none
+Q6480432,Lalji Singh,2,5 July 1947 | 9 July 1947,5 July 1947,hard,10 December 2017,10 December 2017,none
+Q662678,Ottó Herman,2,26 June 1835,26 June 1835,none,26 December 1914 | 27 December 1914,26 December 1914,hard
+Q66569,Paul Hermann,2,1 July 1646 | 30 June 1646,30 June 1646,hard,29 January 1695,29 January 1695,none
+Q6776618,W. M. Smallwood,2,30 April 1873,30 April 1873,none,20 November 1949 | 21 November 1949,20 November 1949,hard
+Q6779635,Mary Gillham,2,26 November 1921,26 November 1921,none,23 March 2013 | 24 March 2013,23 March 2013,hard
+Q6803478,Meagan McKinney,2,1 January 1961 | 10 May 1963,10 May 1963,hard,,,none
+Q6834622,Michael Stevens,2,1 January 1901 | 1 January 1966,1 January 1966,hard,1 January 2025,1 January 2025,none
+Q6862521,Min Chen,2,1 January 1963 | 1 January 2000,1 January 1963,hard,,,none
+Q6912328,Masaaki Morishita,2,1 January 1966 | 27 January 1913,27 January 1913,hard,25 February 1997,25 February 1997,none
+Q700275,Armand de Quatrefages de Bréau,2,10 February 1810,10 February 1810,none,12 January 1892 | 13 January 1892,12 January 1892,hard
+Q721062,Charles Wright,2,29 October 1811,29 October 1811,none,11 August 1885 | 11 August 1886,11 August 1885,hard
+Q7271247,Quentin Bone,2,1 January 1918 | 17 August 1931,17 August 1931,hard,6 July 2021,6 July 2021,none
+Q7325180,Richard Despard Estes,2,1 January 1928 | 26 December 1927,26 December 1927,hard,1 January 2021,1 January 2021,none
+Q7330148,Richard Zann,2,1 January 1944 | 1 January 1945,1 January 1944,hard,7 February 2009,7 February 2009,none
+Q7383353,Rutherford Ness Robertson,2,29 September 1913,29 September 1913,none,5 March 2001 | 6 March 2001,5 March 2001,hard
+Q7399715,Sahotra Sarkar,2,1 January 1961 | 1 January 1962,1 January 1961,hard,,,none
+Q7509903,Albert Egges van Giffen,2,14 March 1884,14 March 1884,none,30 May 1973 | 31 May 1973,30 May 1973,hard
+Q76224,Wilhelm Kobelt,2,20 February 1840,20 February 1840,none,16 March 1916 | 26 March 1916,16 March 1916,hard
+Q76738,Athanasius Kircher,2,2 May 1602,2 May 1602,none,27 November 1680 | 28 November 1680,27 November 1680,hard
+Q78684,Josef Hyrtl,3,4 December 1810 | 7 December 1810 | 7 December 1811,4 December 1810,hard,17 July 1894,17 July 1894,none
+Q79155,Karl Wilhelm von Dalla Torre,2,14 July 1850,14 July 1850,none,6 April 1928 | 8 April 1928,6 April 1928,hard
+Q79162,Friedrich Kolenati,3,12 September 1812 | 12 September 1813 | 17 April 1812,17 April 1812,hard,17 July 1864,17 July 1864,none
+Q8003696,Willet Martin Hays,2,19 October 1859,19 October 1859,none,15 January 1928 | 16 January 1928,15 January 1928,hard
+Q8007492,William D. McElroy,2,22 January 1917,22 January 1917,none,17 February 1999 | 22 February 1999,17 February 1999,hard
+Q8041332,Włodzimierz Dzieduszycki,2,22 August 1825 | 22 June 1825,22 June 1825,hard,18 September 1899,18 September 1899,none
+Q817208,Bengt Berg,2,9 January 1885,9 January 1885,none,30 July 1967 | 31 July 1967,30 July 1967,hard
+Q8565319,Fran Balkwill,2,1 January 1950 | 1 January 1952,1 January 1950,hard,,,none
+Q87687432,Margaret A. Phillips,2,1 January 1959 | 3 November 1959,3 November 1959,precision,,,none
+Q88918,Raoul Heinrich Francé,2,20 May 1874 | 21 May 1874,20 May 1874,hard,3 October 1943,3 October 1943,none
+Q892145,Bonaventure Corti,2,26 February 1729,26 February 1729,none,1 January 1813 | 3 February 1813,3 February 1813,precision
+Q912244,Brian Goodwin,2,25 March 1931,25 March 1931,none,15 August 2009 | 15 July 2009,15 July 2009,hard
+Q91510,Ludwig Heinrich Philipp Döderlein,2,3 March 1855,3 March 1855,none,23 April 1936 | 23 March 1936,23 March 1936,hard
+Q937371,Orlando Mendes,2,4 August 1916,4 August 1916,none,12 January 1990 | 13 January 1990,12 January 1990,hard
+Q94654294,Walter Landauer,2,1 January 1896 | 15 July 1896,15 July 1896,precision,1 February 1978,1 February 1978,none
+Q99037,Wolfgang Gewalt,2,28 October 1928,28 October 1928,none,26 April 2007 | 26 March 2007,26 March 2007,hard

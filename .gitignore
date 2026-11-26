@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+data/raw/wikidata_cache/
+
+data/processed/*.parquet
+node_modules/
+web/dist/
+.DS_Store
+data/interim/*
+!data/interim/.gitkeep

@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv venv --python 3.11 && uv pip install -e ".[dev]"
+      - run: uv run ruff check src tests
+      - run: uv run black --check src tests
+      - run: uv run mypy
+      - run: uv run pytest -q
+      - name: Phase 1 pipeline is reproducible
+        run: uv run python -m kg.clean && git diff --exit-code reports/

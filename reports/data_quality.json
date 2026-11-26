@@ -1,0 +1,487 @@
+{
+  "source_file": "data/raw/biologist.csv",
+  "before": {
+    "raw_rows": 5577,
+    "unique_entities": 5379,
+    "rows_with_malformed_uri": 0,
+    "duplicate_rows": 198,
+    "max_rows_per_entity": 9,
+    "label_is_bare_qid_rows": 15,
+    "rows_with_no_dates": 680,
+    "rows_with_no_birth": 680,
+    "rows_with_no_death": 2932,
+    "rows_birth_on_1_january": 1189,
+    "rows_death_on_1_january": 246,
+    "birth_month_distribution_rows": {
+      "January": 1477,
+      "February": 307,
+      "March": 339,
+      "April": 322,
+      "May": 335,
+      "June": 320,
+      "July": 290,
+      "August": 304,
+      "September": 294,
+      "October": 321,
+      "November": 304,
+      "December": 284
+    },
+    "january_vs_mean_other_month_ratio": 4.75,
+    "year_min": 775,
+    "year_max": 2026,
+    "zero_padded_year_values": 4,
+    "bce_values": 0,
+    "wikipedia_url_columns_differ_raw": 507,
+    "wikipedia_url_columns_differ_after_percent_decoding": 0,
+    "entities_with_2plus_birth_dates": 89,
+    "entities_with_2plus_death_dates": 85,
+    "entities_with_no_dates": 680,
+    "entities_with_any_birth_on_1_january": 1158
+  },
+  "after": {
+    "people": 5379,
+    "label_missing": 15,
+    "wikipedia_url_missing": 1,
+    "wikipedia_url_invalid_value": 2,
+    "no_dates": 680,
+    "birth_missing_but_death_present": 0,
+    "birth_precision": {
+      "century": 70,
+      "day": 3582,
+      "unknown": 680,
+      "year": 1047
+    },
+    "death_precision": {
+      "century": 6,
+      "day": 2266,
+      "unknown": 2904,
+      "year": 203
+    },
+    "birth_jan1_downgraded_to_year_or_century_precision": 1117,
+    "birth_century_precision_suspect": 70,
+    "death_century_precision_suspect": 6,
+    "birth_jan1_by_year_top10": {
+      "2000": 57,
+      "1950": 55,
+      "1958": 32,
+      "1953": 30,
+      "1952": 30,
+      "1961": 28,
+      "1957": 27,
+      "1963": 27,
+      "1956": 26,
+      "1949": 24
+    },
+    "death_jan1_downgraded_to_year_or_century_precision": 209,
+    "birth_conflicts": {
+      "hard": 67,
+      "precision": 22
+    },
+    "death_conflicts": {
+      "hard": 70,
+      "precision": 15
+    },
+    "entities_with_any_date_conflict": 162,
+    "date_unparseable": 0,
+    "canonical_birth_year_min": 775,
+    "canonical_birth_year_max": 2025,
+    "vital_status": {
+      "death_unknown": 4,
+      "deceased": 2475,
+      "likely_living": 2148,
+      "unknown": 752
+    },
+    "no_death_date": 2159,
+    "no_death_date_born_ge_1926": 2155,
+    "death_before_birth": 0,
+    "lifespan_gt_115": 0,
+    "lifespan_lt_15": 1,
+    "birth_implausibly_recent": 8,
+    "implausible_date_examples": [
+      {
+        "qid": "Q102266279",
+        "label": "Jane Wilhelms",
+        "birth_display": "2005-03-26",
+        "death_display": null
+      },
+      {
+        "qid": "Q108342167",
+        "label": "Karl G. Johnson",
+        "birth_display": "2025-07-19",
+        "death_display": null
+      },
+      {
+        "qid": "Q123469893",
+        "label": "William Powell",
+        "birth_display": "2023-11-12",
+        "death_display": null
+      },
+      {
+        "qid": "Q19864936",
+        "label": "Arnold Eskin",
+        "birth_display": "2019-12-22",
+        "death_display": null
+      },
+      {
+        "qid": "Q41695792",
+        "label": "John B. Little",
+        "birth_display": "c. 2020",
+        "death_display": null
+      },
+      {
+        "qid": "Q5515599",
+        "label": "Gabriel Dover",
+        "birth_display": "2018-04-01",
+        "death_display": "2018-04-01"
+      },
+      {
+        "qid": "Q56875319",
+        "label": "Laura Hoopes",
+        "birth_display": "2021-10-24",
+        "death_display": null
+      },
+      {
+        "qid": "Q6444746",
+        "label": "Kunio Yamazaki",
+        "birth_display": "2013-04-11",
+        "death_display": null
+      }
+    ],
+    "births_by_century": {
+      "700": 1,
+      "1400": 2,
+      "1500": 4,
+      "1600": 28,
+      "1700": 131,
+      "1800": 954,
+      "1900": 3500,
+      "2000": 9
+    }
+  },
+  "preliminary_non_biologist_hints": {
+    "note": "Wikipedia title disambiguators naming a non-science occupation. A hint only; Phase 3 classifies using Wikidata P31/P106/P101.",
+    "count": 40,
+    "examples": [
+      {
+        "qid": "Q107176",
+        "label": "Jan van Aken",
+        "wikipedia_disambiguator": "politician"
+      },
+      {
+        "qid": "Q107631375",
+        "label": "Neal Carter",
+        "wikipedia_disambiguator": "mountaineer"
+      },
+      {
+        "qid": "Q11252987",
+        "label": "Simone Kennedy-Doornbos",
+        "wikipedia_disambiguator": "politician"
+      },
+      {
+        "qid": "Q112876071",
+        "label": "Frederick Wilson",
+        "wikipedia_disambiguator": "raja"
+      },
+      {
+        "qid": "Q115276999",
+        "label": "Michael Patrick Walsh",
+        "wikipedia_disambiguator": "jesuit"
+      },
+      {
+        "qid": "Q115820970",
+        "label": "John Miller",
+        "wikipedia_disambiguator": "bishop"
+      },
+      {
+        "qid": "Q11728715",
+        "label": "João Ferreira",
+        "wikipedia_disambiguator": "politician"
+      },
+      {
+        "qid": "Q11816052",
+        "label": "Petar Beron",
+        "wikipedia_disambiguator": "politician"
+      },
+      {
+        "qid": "Q122380431",
+        "label": "David Payne",
+        "wikipedia_disambiguator": "chaplain"
+      },
+      {
+        "qid": "Q134973299",
+        "label": "Amdré Young",
+        "wikipedia_disambiguator": "youtuber"
+      },
+      {
+        "qid": "Q1505901",
+        "label": "Georg Schneider",
+        "wikipedia_disambiguator": "politician"
+      },
+      {
+        "qid": "Q1526488",
+        "label": "Roger Dean",
+        "wikipedia_disambiguator": "musician"
+      },
+      {
+        "qid": "Q16199659",
+        "label": "Jaguar",
+        "wikipedia_disambiguator": "archie_comics"
+      },
+      {
+        "qid": "Q16215740",
+        "label": "James Cotton",
+        "wikipedia_disambiguator": "gridiron_football"
+      },
+      {
+        "qid": "Q16893806",
+        "label": "Ben Johnson",
+        "wikipedia_disambiguator": "makah_politician"
+      },
+      {
+        "qid": "Q19382",
+        "label": "Lizard",
+        "wikipedia_disambiguator": "character"
+      },
+      {
+        "qid": "Q21067425",
+        "label": "Andrea Gill",
+        "wikipedia_disambiguator": "politician"
+      },
+      {
+        "qid": "Q21228464",
+        "label": "Richard Cannings",
+        "wikipedia_disambiguator": "british_columbia_politician"
+      },
+      {
+        "qid": "Q2315360",
+        "label": "Srđa Popović",
+        "wikipedia_disambiguator": "activist"
+      },
+      {
+        "qid": "Q2587206",
+        "label": "Vladimir Kuznetsov",
+        "wikipedia_disambiguator": "javelin_thrower"
+      },
+      {
+        "qid": "Q328513",
+        "label": "Henry Drummond",
+        "wikipedia_disambiguator": "evangelist"
+      },
+      {
+        "qid": "Q4096111",
+        "label": "Neil Brown",
+        "wikipedia_disambiguator": "canadian_politician"
+      },
+      {
+        "qid": "Q41244415",
+        "label": "Bettina Hoffmann",
+        "wikipedia_disambiguator": "politician"
+      },
+      {
+        "qid": "Q4188346",
+        "label": "Ivan Zatevakhin",
+        "wikipedia_disambiguator": "tv_presenter"
+      },
+      {
+        "qid": "Q4965328",
+        "label": "Brian Smith",
+        "wikipedia_disambiguator": "photographer"
+      },
+      {
+        "qid": "Q515008",
+        "label": "Robert Chambers",
+        "wikipedia_disambiguator": "publisher,_born_1802"
+      },
+      {
+        "qid": "Q5981633",
+        "label": "Ian Gibson",
+        "wikipedia_disambiguator": "politician"
+      },
+      {
+        "qid": "Q5982142",
+        "label": "Ian Macdonald",
+        "wikipedia_disambiguator": "new_south_wales_politician"
+      },
+      {
+        "qid": "Q6142285",
+        "label": "James Robinson",
+        "wikipedia_disambiguator": "filk_musician"
+      },
+      {
+        "qid": "Q6197934",
+        "label": "Jim Ryan",
+        "wikipedia_disambiguator": "linebacker"
+      },
+      {
+        "qid": "Q6243127",
+        "label": "John King",
+        "wikipedia_disambiguator": "footballer,_born_1938"
+      },
+      {
+        "qid": "Q6369352",
+        "label": "Karel Novy",
+        "wikipedia_disambiguator": "swimmer"
+      },
+      {
+        "qid": "Q6834622",
+        "label": "Michael Stevens",
+        "wikipedia_disambiguator": "composer"
+      },
+      {
+        "qid": "Q713489",
+        "label": "David Kelly",
+        "wikipedia_disambiguator": "weapons_expert"
+      },
+      {
+        "qid": "Q7453587",
+        "label": "Sergei Kolesnikov",
+        "wikipedia_disambiguator": "whistleblower"
+      },
+      {
+        "qid": "Q7803821",
+        "label": "Tim Lee",
+        "wikipedia_disambiguator": "comedian"
+      },
+      {
+        "qid": "Q78941",
+        "label": "Paul Preuss",
+        "wikipedia_disambiguator": "climber"
+      },
+      {
+        "qid": "Q8006777",
+        "label": "William Chilton",
+        "wikipedia_disambiguator": "printer"
+      },
+      {
+        "qid": "Q8044259",
+        "label": "Xiaohan",
+        "wikipedia_disambiguator": "lyricist"
+      },
+      {
+        "qid": "Q8060052",
+        "label": "Yuan Yuan",
+        "wikipedia_disambiguator": "swimmer"
+      }
+    ],
+    "all_disambiguators": {
+      "biologist": 132,
+      "scientist": 35,
+      "botanist": 24,
+      "zoologist": 14,
+      "geneticist": 10,
+      "ecologist": 8,
+      "politician": 8,
+      "writer": 8,
+      "entomologist": 8,
+      "naturalist": 6,
+      "biochemist": 6,
+      "physician": 5,
+      "molecular_biologist": 4,
+      "anthropologist": 4,
+      "physiologist": 3,
+      "chemist": 3,
+      "marine_biologist": 3,
+      "oceanographer": 3,
+      "author": 3,
+      "ornithologist": 3,
+      "researcher": 3,
+      "medical_scientist": 2,
+      "neuroscientist": 2,
+      "virologist": 2,
+      "herpetologist": 2,
+      "mycologist": 2,
+      "marine_scientist": 2,
+      "malacologist": 2,
+      "geographer": 2,
+      "agriculturalist": 2,
+      "environmentalist": 2,
+      "swimmer": 2,
+      "philosopher": 1,
+      "professor": 1,
+      "mountaineer": 1,
+      "ethologist": 1,
+      "raja": 1,
+      "jesuit": 1,
+      "bishop": 1,
+      "chaplain": 1,
+      "youtuber": 1,
+      "computational_scientist": 1,
+      "illustrator": 1,
+      "synthetic_biologist": 1,
+      "musician": 1,
+      "botanist,_born_1773": 1,
+      "natural_historian": 1,
+      "professor_of_natural_history": 1,
+      "archie_comics": 1,
+      "gridiron_football": 1,
+      "makah_politician": 1,
+      "ethnologist": 1,
+      "pedagogue": 1,
+      "character": 1,
+      "academic": 1,
+      "structural_biologist": 1,
+      "mathematical_biologist": 1,
+      "british_columbia_politician": 1,
+      "conservationist": 1,
+      "activist": 1,
+      "evolutionary_biologist": 1,
+      "javelin_thrower": 1,
+      "intelligent_design_advocate": 1,
+      "primatologist": 1,
+      "vascular_biologist": 1,
+      "chronobiologist": 1,
+      "evangelist": 1,
+      "doctor": 1,
+      "canadian_politician": 1,
+      "radiobiologist": 1,
+      "tv_presenter": 1,
+      "bioengineer": 1,
+      "agriculturist": 1,
+      "biotechnologist": 1,
+      "bacteriologist": 1,
+      "photographer": 1,
+      "publisher,_born_1802": 1,
+      "cell_biologist": 1,
+      "biophysicist": 1,
+      "junior": 1,
+      "senior": 1,
+      "meteorologist": 1,
+      "academic_dress_scholar": 1,
+      "environmental_commissioner": 1,
+      "sociologist": 1,
+      "engineer": 1,
+      "limnologist": 1,
+      "new_south_wales_politician": 1,
+      "nurseryman": 1,
+      "filk_musician": 1,
+      "linebacker": 1,
+      "footballer,_born_1938": 1,
+      "canadian_biologist": 1,
+      "composer": 1,
+      "german_botanist": 1,
+      "weapons_expert": 1,
+      "creationist": 1,
+      "pharmacologist": 1,
+      "british_biochemist": 1,
+      "theoretical_biologist": 1,
+      "agricultural_scientist": 1,
+      "computational_biologist": 1,
+      "whistleblower": 1,
+      "bioweaponeer": 1,
+      "comedian": 1,
+      "wildlife_biologist": 1,
+      "climber": 1,
+      "printer": 1,
+      "lyricist": 1,
+      "theoretical_chemist": 1,
+      "anatomist": 1,
+      "data_scientist": 1
+    }
+  },
+  "notes": {
+    "jan1_rule": "1 January dates are treated as year precision until Phase 2 enrichment retrieves Wikidata's explicit time precision.",
+    "canonical_date_rule": "Pre-enrichment: best precision, then earliest. 'precision' conflicts = same year, one value is a 1-January placeholder; 'hard' conflicts = different years or different exact days.",
+    "century_rule": "1 January in a year ending 00/01 (e.g. 2000, 1901) is treated as a suspected Wikidata century-precision value: kept in date_candidates and *_year_as_given but excluded from birth_year/death_year, lifespan and vital status. Decade-precision values (e.g. 1 January 1950) cannot be told apart from year precision until Phase 2.",
+    "likely_living_rule": "No death date and birth year >= 1926 (age <= 100)."
+  }
+}
