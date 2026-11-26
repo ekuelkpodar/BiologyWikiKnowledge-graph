@@ -1,0 +1,12 @@
+# title: Ontology-aware counting: every Place, including Countries (rdfs:subClassOf*)
+# question: Using the ontology (loaded alongside the data), how many instances fall under each Place subclass?
+PREFIX bkg: <http://example.org/biokg/ontology#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+SELECT ?class (COUNT(DISTINCT ?x) AS ?instances) WHERE {
+  ?class rdfs:subClassOf* bkg:Place .
+  ?x a ?class .
+}
+GROUP BY ?class
+ORDER BY DESC(?instances)

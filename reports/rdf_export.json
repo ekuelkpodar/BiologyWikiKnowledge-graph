@@ -1,0 +1,10 @@
+{
+  "triples": 379241,
+  "ontology_triples": 221,
+  "qualified_relation_nodes": 14593,
+  "subjects": 36632,
+  "output": "data/processed/rdf/bio_kg_data.ttl",
+  "output_bytes": 15585878,
+  "undeclared_predicates": [],
+  "undeclared_classes": []
+}

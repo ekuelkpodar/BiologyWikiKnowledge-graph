@@ -1,0 +1,13 @@
+# title: Academic grandchildren of Johannes Peter Müller
+# question: Who are the doctoral 'grandstudents' of Johannes Peter Müller (property path advised/advised)?
+PREFIX bkg: <http://example.org/biokg/ontology#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+SELECT ?studentName ?grandName WHERE {
+  wd:Q57992 bkg:advised ?student .
+  ?student bkg:advised ?grand .
+  ?student rdfs:label ?studentName .
+  ?grand rdfs:label ?grandName .
+}
+ORDER BY ?studentName ?grandName

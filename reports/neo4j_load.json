@@ -1,0 +1,37 @@
+{
+  "load_seconds": 29.0,
+  "expected": {
+    "nodes": 22039,
+    "relationships": 91153
+  },
+  "nodes": 22039,
+  "relationships": 91153,
+  "nodes_by_label": {
+    "Person": 8090,
+    "Institution": 4015,
+    "Place": 3607,
+    "Award": 2810,
+    "Field": 1579,
+    "Occupation": 966,
+    "Work": 784,
+    "Country": 319
+  },
+  "relationships_by_type": {
+    "HAS_OCCUPATION": 24310,
+    "RECEIVED": 12310,
+    "EDUCATED_AT": 10661,
+    "EMPLOYED_BY": 9405,
+    "LOCATED_IN": 7702,
+    "WORKS_IN": 7471,
+    "CITIZEN_OF": 7080,
+    "BORN_IN": 5134,
+    "DIED_IN": 2802,
+    "ADVISED": 2401,
+    "AUTHORED": 791,
+    "STUDENT_OF": 667,
+    "INFLUENCED": 419
+  },
+  "nodes_missing_source_dataset": 0,
+  "idempotent": true,
+  "matches_expected": true
+}

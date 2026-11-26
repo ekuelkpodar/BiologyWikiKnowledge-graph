@@ -1,0 +1,15 @@
+# title: Women who won the Nobel Prize in Physiology or Medicine, with alma maters
+# question: Which female laureates are in the graph and where were they educated?
+PREFIX bkg: <http://example.org/biokg/ontology#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+SELECT ?name ?year (GROUP_CONCAT(DISTINCT ?school; separator="; ") AS ?educated_at) WHERE {
+  ?p bkg:received wd:Q80061 ; bkg:gender "female" ; rdfs:label ?name .
+  OPTIONAL {
+    ?st bkg:qualifies ?p ; bkg:relation bkg:received ; bkg:target wd:Q80061 ; bkg:year ?year .
+  }
+  OPTIONAL { ?p bkg:educatedAt/rdfs:label ?school . }
+}
+GROUP BY ?name ?year
+ORDER BY ?year

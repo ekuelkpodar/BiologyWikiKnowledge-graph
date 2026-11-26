@@ -1,7 +1,7 @@
 PY := uv run python
-.PHONY: all setup clean-data enrich enrich-offline validate test lint fmt
+.PHONY: all setup clean-data enrich enrich-offline validate graph neo4j-up neo4j-down load rdf queries test lint fmt
 
-all: clean-data enrich validate
+all: clean-data enrich validate graph rdf neo4j-up load queries
 
 setup:
 	uv venv --python 3.11
@@ -24,6 +24,26 @@ enrich-offline:
 validate: data/processed/persons_validated.parquet
 data/processed/persons_validated.parquet: data/processed/persons.parquet src/kg/validate.py data/gold/biologist_gold.csv
 	$(PY) -m kg.validate
+
+## Phase 4 — graph model, Neo4j load (idempotent), RDF export, example queries
+graph: data/processed/graph/nodes.parquet
+data/processed/graph/nodes.parquet: data/processed/persons_validated.parquet src/kg/graph_model.py
+	$(PY) -m kg.graph_model
+
+neo4j-up:
+	docker compose up -d --wait neo4j
+
+neo4j-down:
+	docker compose down
+
+load: graph
+	$(PY) -m kg.load_neo4j --twice
+
+rdf: graph
+	$(PY) -m kg.export_rdf
+
+queries:
+	$(PY) -m kg.run_queries
 
 test:
 	uv run pytest -q

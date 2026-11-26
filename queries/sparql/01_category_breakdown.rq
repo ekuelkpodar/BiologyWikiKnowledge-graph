@@ -1,0 +1,11 @@
+# title: Classifier verdicts for the seed list
+# question: How many of the people Wikidata lists as biologists fall in each classifier category?
+PREFIX bkg: <http://example.org/biokg/ontology#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+SELECT ?category (COUNT(?p) AS ?people) WHERE {
+  ?p a bkg:Person ; bkg:inSeed true ; bkg:biologistCategory ?category .
+}
+GROUP BY ?category
+ORDER BY DESC(?people)

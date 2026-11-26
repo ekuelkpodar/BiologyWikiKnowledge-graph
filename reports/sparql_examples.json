@@ -1,0 +1,277 @@
+[
+  {
+    "file": "queries/sparql/01_category_breakdown.rq",
+    "title": "Classifier verdicts for the seed list",
+    "question": "How many of the people Wikidata lists as biologists fall in each classifier category?",
+    "query": "# title: Classifier verdicts for the seed list\n# question: How many of the people Wikidata lists as biologists fall in each classifier category?\nPREFIX bkg: <http://example.org/biokg/ontology#>\nPREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <https://schema.org/>\nSELECT ?category (COUNT(?p) AS ?people) WHERE {\n  ?p a bkg:Person ; bkg:inSeed true ; bkg:biologistCategory ?category .\n}\nGROUP BY ?category\nORDER BY DESC(?people)\n",
+    "ms": 170,
+    "n_rows": 7,
+    "rows": [
+      {
+        "category": "verified_biologist",
+        "people": 4139
+      },
+      {
+        "category": "likely_biologist",
+        "people": 674
+      },
+      {
+        "category": "non_biologist",
+        "people": 248
+      },
+      {
+        "category": "unverified",
+        "people": 125
+      },
+      {
+        "category": "other_scientist",
+        "people": 113
+      },
+      {
+        "category": "mixed_career",
+        "people": 75
+      },
+      {
+        "category": "fictional",
+        "people": 5
+      }
+    ]
+  },
+  {
+    "file": "queries/sparql/02_academic_grandchildren.rq",
+    "title": "Academic grandchildren of Johannes Peter Müller",
+    "question": "Who are the doctoral 'grandstudents' of Johannes Peter Müller (property path advised/advised)?",
+    "query": "# title: Academic grandchildren of Johannes Peter Müller\n# question: Who are the doctoral 'grandstudents' of Johannes Peter Müller (property path advised/advised)?\nPREFIX bkg: <http://example.org/biokg/ontology#>\nPREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <https://schema.org/>\nSELECT ?studentName ?grandName WHERE {\n  wd:Q57992 bkg:advised ?student .\n  ?student bkg:advised ?grand .\n  ?student rdfs:label ?studentName .\n  ?grand rdfs:label ?grandName .\n}\nORDER BY ?studentName ?grandName\n",
+    "ms": 5,
+    "n_rows": 16,
+    "rows": [
+      {
+        "studentName": "Ernst Haeckel",
+        "grandName": "Arnold Lang"
+      },
+      {
+        "studentName": "Ernst Haeckel",
+        "grandName": "Carl Friedrich Roewer"
+      },
+      {
+        "studentName": "Ernst Haeckel",
+        "grandName": "Emil Goeldi"
+      },
+      {
+        "studentName": "Ernst Haeckel",
+        "grandName": "Hans Adolf Eduard Driesch"
+      },
+      {
+        "studentName": "Ernst Haeckel",
+        "grandName": "Hans Friedrich Gadow"
+      },
+      {
+        "studentName": "Ernst Haeckel",
+        "grandName": "Oscar Hertwig"
+      },
+      {
+        "studentName": "Ernst Haeckel",
+        "grandName": "Otto Schmiedeknecht"
+      },
+      {
+        "studentName": "Ernst Wilhelm von Brücke",
+        "grandName": "Eusebio Oehl"
+      },
+      {
+        "studentName": "Hermann von Helmholtz",
+        "grandName": "Friedrich Goltz"
+      },
+      {
+        "studentName": "Rudolf Virchow",
+        "grandName": "Afanasij Sergeevič Ignatovskij"
+      },
+      {
+        "studentName": "Rudolf Virchow",
+        "grandName": "Eduard von Rindfleisch"
+      },
+      {
+        "studentName": "Rudolf Virchow",
+        "grandName": "Edwin Klebs"
+      },
+      {
+        "studentName": "Rudolf Virchow",
+        "grandName": "Friedrich Daniel von Recklinghausen"
+      },
+      {
+        "studentName": "Rudolf Virchow",
+        "grandName": "Paul Langerhans"
+      },
+      {
+        "studentName": "Rudolf Virchow",
+        "grandName": "Robert Koch"
+      },
+      {
+        "studentName": "Rudolf Virchow",
+        "grandName": "Samuel Siegmund Rosenstein"
+      }
+    ]
+  },
+  {
+    "file": "queries/sparql/03_cambridge_employment_timeline.rq",
+    "title": "Employment timeline at the University of Cambridge (n-ary qualified relations)",
+    "question": "Which biologists worked at Cambridge, and from when to when?",
+    "query": "# title: Employment timeline at the University of Cambridge (n-ary qualified relations)\n# question: Which biologists worked at Cambridge, and from when to when?\nPREFIX bkg: <http://example.org/biokg/ontology#>\nPREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <https://schema.org/>\nSELECT ?name ?start ?end WHERE {\n  ?st a bkg:QualifiedRelation ;\n      bkg:relation bkg:employedBy ;\n      bkg:target wd:Q35794 ;\n      bkg:qualifies ?p ;\n      bkg:startYear ?start .\n  OPTIONAL { ?st bkg:endYear ?end . }\n  ?p rdfs:label ?name ; bkg:isBiologist true .\n}\nORDER BY ?start\nLIMIT 20\n",
+    "ms": 35,
+    "n_rows": 20,
+    "rows": [
+      {
+        "name": "Walter Frank Raphael Weldon",
+        "start": 1884,
+        "end": 1891
+      },
+      {
+        "name": "Dorothy Maud Wrinch",
+        "start": 1916,
+        "end": 1918
+      },
+      {
+        "name": "Hans Krebs",
+        "start": 1933,
+        "end": 1935
+      },
+      {
+        "name": "Luis Federico Leloir",
+        "start": 1936,
+        "end": 1937
+      },
+      {
+        "name": "Hugh B. Cott",
+        "start": 1938,
+        "end": 1967
+      },
+      {
+        "name": "Ronald Fisher",
+        "start": 1943,
+        "end": 1959
+      },
+      {
+        "name": "Robin Lovell-Badge",
+        "start": 1980,
+        "end": 1981
+      },
+      {
+        "name": "Diethard Tautz",
+        "start": 1983,
+        "end": 1985
+      },
+      {
+        "name": "Claudio Daniel Stern",
+        "start": 1984,
+        "end": 1985
+      },
+      {
+        "name": "Allan Bradley",
+        "start": 1984,
+        "end": 1987
+      },
+      {
+        "name": "Robin Franklin",
+        "start": 1988,
+        "end": 2012
+      },
+      {
+        "name": "Dan S Tawfik",
+        "start": 1995,
+        "end": 2001
+      },
+      {
+        "name": "Rebecca Kilner",
+        "start": 1996,
+        "end": 2013
+      },
+      {
+        "name": "Nicolas Le Novère",
+        "start": 1999,
+        "end": 2001
+      },
+      {
+        "name": "Kathryn Lilley",
+        "start": 2000,
+        "end": null
+      },
+      {
+        "name": "John Gurdon",
+        "start": 2001,
+        "end": null
+      },
+      {
+        "name": "Karsten Borgwardt",
+        "start": 2007,
+        "end": 2008
+      },
+      {
+        "name": "Anna Philpott",
+        "start": 2008,
+        "end": 2015
+      },
+      {
+        "name": "Jasmin Fisher",
+        "start": 2013,
+        "end": 2019
+      },
+      {
+        "name": "Sungsam Gong",
+        "start": 2014,
+        "end": null
+      }
+    ]
+  },
+  {
+    "file": "queries/sparql/04_women_nobel_laureates.rq",
+    "title": "Women who won the Nobel Prize in Physiology or Medicine, with alma maters",
+    "question": "Which female laureates are in the graph and where were they educated?",
+    "query": "# title: Women who won the Nobel Prize in Physiology or Medicine, with alma maters\n# question: Which female laureates are in the graph and where were they educated?\nPREFIX bkg: <http://example.org/biokg/ontology#>\nPREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <https://schema.org/>\nSELECT ?name ?year (GROUP_CONCAT(DISTINCT ?school; separator=\"; \") AS ?educated_at) WHERE {\n  ?p bkg:received wd:Q80061 ; bkg:gender \"female\" ; rdfs:label ?name .\n  OPTIONAL {\n    ?st bkg:qualifies ?p ; bkg:relation bkg:received ; bkg:target wd:Q80061 ; bkg:year ?year .\n  }\n  OPTIONAL { ?p bkg:educatedAt/rdfs:label ?school . }\n}\nGROUP BY ?name ?year\nORDER BY ?year\n",
+    "ms": 384,
+    "n_rows": 5,
+    "rows": [
+      {
+        "name": "Barbara McClintock",
+        "year": 1983,
+        "educated_at": "Cornell University; Cornell University College of Agriculture and Life Sciences; Erasmus Hall High School; University of Missouri"
+      },
+      {
+        "name": "Christiane Nüsslein-Volhard",
+        "year": 1995,
+        "educated_at": "University of Tübingen; Goethe University Frankfurt"
+      },
+      {
+        "name": "Françoise Barré-Sinoussi",
+        "year": 2008,
+        "educated_at": "University of Paris"
+      },
+      {
+        "name": "Carol Greider",
+        "year": 2009,
+        "educated_at": "University of California, Berkeley; University of California, Santa Barbara"
+      },
+      {
+        "name": "Elizabeth Blackburn",
+        "year": 2009,
+        "educated_at": "University of Melbourne; University of Cambridge; University High School; Janet Clarke Hall; Darwin College"
+      }
+    ]
+  },
+  {
+    "file": "queries/sparql/05_schema_inference.rq",
+    "title": "Ontology-aware counting: every Place, including Countries (rdfs:subClassOf*)",
+    "question": "Using the ontology (loaded alongside the data), how many instances fall under each Place subclass?",
+    "query": "# title: Ontology-aware counting: every Place, including Countries (rdfs:subClassOf*)\n# question: Using the ontology (loaded alongside the data), how many instances fall under each Place subclass?\nPREFIX bkg: <http://example.org/biokg/ontology#>\nPREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <https://schema.org/>\nSELECT ?class (COUNT(DISTINCT ?x) AS ?instances) WHERE {\n  ?class rdfs:subClassOf* bkg:Place .\n  ?x a ?class .\n}\nGROUP BY ?class\nORDER BY DESC(?instances)\n",
+    "ms": 53,
+    "n_rows": 2,
+    "rows": [
+      {
+        "class": "http://example.org/biokg/ontology#Place",
+        "instances": 3607
+      },
+      {
+        "class": "http://example.org/biokg/ontology#Country",
+        "instances": 319
+      }
+    ]
+  }
+]

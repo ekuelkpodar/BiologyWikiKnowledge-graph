@@ -1,0 +1,17 @@
+# title: Employment timeline at the University of Cambridge (n-ary qualified relations)
+# question: Which biologists worked at Cambridge, and from when to when?
+PREFIX bkg: <http://example.org/biokg/ontology#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+SELECT ?name ?start ?end WHERE {
+  ?st a bkg:QualifiedRelation ;
+      bkg:relation bkg:employedBy ;
+      bkg:target wd:Q35794 ;
+      bkg:qualifies ?p ;
+      bkg:startYear ?start .
+  OPTIONAL { ?st bkg:endYear ?end . }
+  ?p rdfs:label ?name ; bkg:isBiologist true .
+}
+ORDER BY ?start
+LIMIT 20

@@ -1,0 +1,27 @@
+# Local Neo4j for the Biology knowledge graph.
+#   docker compose up -d neo4j      -> browser at http://localhost:7475 (neo4j / $NEO4J_PASSWORD)
+# APOC + Graph Data Science are pulled on first start (used in Phase 5 analytics).
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: biokg-neo4j
+    ports:
+      - "${NEO4J_HTTP_PORT:-7475}:7474"
+      - "${NEO4J_BOLT_PORT:-7688}:7687"
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-biokg-local-dev}
+      NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1g
+      NEO4J_server_memory_pagecache_size: 512m
+      NEO4J_dbms_security_procedures_unrestricted: apoc.*,gds.*
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+volumes:
+  neo4j_data:

@@ -13,3 +13,5 @@ web/dist/
 .DS_Store
 data/interim/*
 !data/interim/.gitkeep
+data/processed/graph/
+data/processed/rdf/

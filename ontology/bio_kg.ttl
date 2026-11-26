@@ -1,0 +1,237 @@
+@prefix bkg:    <http://example.org/biokg/ontology#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix wdt:    <http://www.wikidata.org/prop/direct/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo:    <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+# ---------------------------------------------------------------------------------------
+# Bio-KG ontology: a small RDFS/OWL schema for scientists, their institutions and
+# mentorship lineages, derived from Wikidata.
+#
+# Instances reuse Wikidata entity IRIs (wd:Q…), so this graph can be merged with Wikidata
+# itself or with sibling datasets (e.g. a physics KG) without identity mapping.
+# The ontology namespace is a placeholder (example.org); swap it for a persistent
+# identifier (e.g. a w3id.org redirect) before publishing.
+# ---------------------------------------------------------------------------------------
+
+<http://example.org/biokg/ontology>
+    a owl:Ontology ;
+    dcterms:title "Bio-KG ontology"@en ;
+    dcterms:description "Schema for a knowledge graph of biologists, mentorship lineages, institutions, fields and awards, built from Wikidata."@en ;
+    owl:versionInfo "0.4.0" ;
+    dcterms:source <https://www.wikidata.org/> .
+
+# ----------------------------------------------------------------------------- classes
+
+bkg:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "A human (or, for flagged data-quality cases, a fictional character) listed as a biologist in Wikidata, or reached from one in a single mentorship hop."@en ;
+    rdfs:subClassOf schema:Person ;
+    skos:closeMatch wd:Q5 .
+
+bkg:Institution a owl:Class ;
+    rdfs:label "Institution"@en ;
+    rdfs:comment "An organisation a person was educated at or employed by."@en ;
+    rdfs:subClassOf schema:Organization ;
+    skos:closeMatch wd:Q43229 .
+
+bkg:Field a owl:Class ;
+    rdfs:label "Field of work"@en ;
+    rdfs:comment "An academic discipline or subject area (Wikidata P101 value)."@en ;
+    skos:closeMatch wd:Q11862829 .
+
+bkg:Award a owl:Class ;
+    rdfs:label "Award"@en ;
+    rdfs:comment "A prize, medal, fellowship or honour (Wikidata P166 value)."@en ;
+    skos:closeMatch wd:Q618779 .
+
+bkg:Place a owl:Class ;
+    rdfs:label "Place"@en ;
+    rdfs:comment "A geographic location: a place of birth or death, or a country."@en ;
+    rdfs:subClassOf schema:Place .
+
+bkg:Country a owl:Class ;
+    rdfs:label "Country"@en ;
+    rdfs:subClassOf bkg:Place , schema:Country ;
+    skos:closeMatch wd:Q6256 .
+
+bkg:Work a owl:Class ;
+    rdfs:label "Notable work"@en ;
+    rdfs:comment "A notable work (book, theory, discovery) attributed to a person (Wikidata P800 value)."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+bkg:Occupation a owl:Class ;
+    rdfs:label "Occupation"@en ;
+    skos:closeMatch wd:Q12737077 .
+
+bkg:QualifiedRelation a owl:Class ;
+    rdfs:label "Qualified relation"@en ;
+    rdfs:comment "N-ary node carrying the time qualifiers (start/end year, point in time) of an EDUCATED_AT, EMPLOYED_BY or RECEIVED edge, mirroring Wikidata's statement model. The plain triple is also asserted, so simple queries do not need this node."@en .
+
+bkg:Person owl:disjointWith bkg:Institution , bkg:Award , bkg:Field , bkg:Place .
+
+# --------------------------------------------------------------------- mentorship
+# Edge directions follow the property-graph schema exactly.
+
+bkg:advised a owl:ObjectProperty ;
+    rdfs:label "advised"@en ;
+    rdfs:comment "Doctoral advisor -> doctoral student. Neo4j: ADVISED."@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Person ;
+    owl:equivalentProperty wdt:P185 ;
+    owl:inverseOf bkg:advisedBy .
+
+bkg:advisedBy a owl:ObjectProperty ;
+    rdfs:label "advised by"@en ;
+    owl:equivalentProperty wdt:P184 .
+
+bkg:studentOf a owl:ObjectProperty ;
+    rdfs:label "student of"@en ;
+    rdfs:comment "Student -> teacher (non-doctoral teaching). Neo4j: STUDENT_OF."@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Person ;
+    owl:equivalentProperty wdt:P1066 ;
+    owl:inverseOf bkg:hadStudent .
+
+bkg:hadStudent a owl:ObjectProperty ;
+    rdfs:label "had student"@en ;
+    owl:equivalentProperty wdt:P802 .
+
+bkg:influenced a owl:ObjectProperty ;
+    rdfs:label "influenced"@en ;
+    rdfs:comment "Influencer -> influenced person. Neo4j: INFLUENCED."@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Person ;
+    owl:inverseOf bkg:influencedBy .
+
+bkg:influencedBy a owl:ObjectProperty ;
+    rdfs:label "influenced by"@en ;
+    owl:equivalentProperty wdt:P737 .
+
+bkg:mentored a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "mentored (transitively)"@en ;
+    rdfs:comment "Super-property of advised and hadStudent; transitive, so a reasoner can derive academic descendants."@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Person .
+
+bkg:advised rdfs:subPropertyOf bkg:mentored .
+bkg:hadStudent rdfs:subPropertyOf bkg:mentored .
+
+# ---------------------------------------------------------------- careers & honours
+
+bkg:educatedAt a owl:ObjectProperty ;
+    rdfs:label "educated at"@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Institution ;
+    owl:equivalentProperty wdt:P69 .
+
+bkg:employedBy a owl:ObjectProperty ;
+    rdfs:label "employed by"@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Institution ;
+    owl:equivalentProperty wdt:P108 .
+
+bkg:worksIn a owl:ObjectProperty ;
+    rdfs:label "works in field"@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Field ;
+    owl:equivalentProperty wdt:P101 .
+
+bkg:received a owl:ObjectProperty ;
+    rdfs:label "received award"@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Award ;
+    owl:equivalentProperty wdt:P166 .
+
+bkg:authored a owl:ObjectProperty ;
+    rdfs:label "authored / notable work"@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Work ;
+    skos:closeMatch wdt:P800 .
+
+bkg:hasOccupation a owl:ObjectProperty ;
+    rdfs:label "has occupation"@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Occupation ;
+    owl:equivalentProperty wdt:P106 .
+
+# ---------------------------------------------------------------------- geography
+
+bkg:citizenOf a owl:ObjectProperty ;
+    rdfs:label "citizen of"@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Country ;
+    owl:equivalentProperty wdt:P27 .
+
+bkg:bornIn a owl:ObjectProperty ;
+    rdfs:label "born in"@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Place ;
+    owl:equivalentProperty wdt:P19 .
+
+bkg:diedIn a owl:ObjectProperty ;
+    rdfs:label "died in"@en ;
+    rdfs:domain bkg:Person ; rdfs:range bkg:Place ;
+    owl:equivalentProperty wdt:P20 .
+
+bkg:locatedIn a owl:ObjectProperty ;
+    rdfs:label "located in country"@en ;
+    rdfs:range bkg:Country ;
+    owl:equivalentProperty wdt:P17 .
+
+# --------------------------------------------------------------- qualified relations
+
+bkg:qualifies a owl:ObjectProperty ;
+    rdfs:label "qualifies"@en ;
+    rdfs:comment "Links a QualifiedRelation to its subject person."@en ;
+    rdfs:domain bkg:QualifiedRelation ; rdfs:range bkg:Person .
+
+bkg:relation a owl:ObjectProperty ;
+    rdfs:label "relation"@en ;
+    rdfs:comment "The object property the QualifiedRelation qualifies (e.g. bkg:employedBy)."@en ;
+    rdfs:domain bkg:QualifiedRelation .
+
+bkg:target a owl:ObjectProperty ;
+    rdfs:label "target"@en ;
+    rdfs:domain bkg:QualifiedRelation .
+
+bkg:startYear a owl:DatatypeProperty ; rdfs:label "start year"@en ;
+    rdfs:domain bkg:QualifiedRelation ; rdfs:range xsd:integer ; skos:closeMatch wd:P580 .
+bkg:endYear a owl:DatatypeProperty ; rdfs:label "end year"@en ;
+    rdfs:domain bkg:QualifiedRelation ; rdfs:range xsd:integer ; skos:closeMatch wd:P582 .
+bkg:year a owl:DatatypeProperty ; rdfs:label "point in time (year)"@en ;
+    rdfs:domain bkg:QualifiedRelation ; rdfs:range xsd:integer ; skos:closeMatch wd:P585 .
+bkg:statementCount a owl:DatatypeProperty ; rdfs:label "number of source statements"@en ;
+    rdfs:domain bkg:QualifiedRelation ; rdfs:range xsd:integer .
+
+# --------------------------------------------------------------- person attributes
+
+bkg:birthYear a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "birth year"@en ; rdfs:domain bkg:Person ; rdfs:range xsd:integer ;
+    rdfs:comment "Astronomical year of the canonical birth date; only set when precision is year or finer."@en .
+bkg:deathYear a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "death year"@en ; rdfs:domain bkg:Person ; rdfs:range xsd:integer .
+bkg:birthPrecision a owl:DatatypeProperty ; rdfs:label "birth date precision"@en ;
+    rdfs:domain bkg:Person ; rdfs:range xsd:string .
+bkg:deathPrecision a owl:DatatypeProperty ; rdfs:label "death date precision"@en ;
+    rdfs:domain bkg:Person ; rdfs:range xsd:string .
+bkg:vitalStatus a owl:DatatypeProperty ; rdfs:label "vital status"@en ;
+    rdfs:domain bkg:Person ; rdfs:range xsd:string .
+bkg:gender a owl:DatatypeProperty ; rdfs:label "gender"@en ;
+    rdfs:domain bkg:Person ; rdfs:range xsd:string .
+bkg:sitelinks a owl:DatatypeProperty ; rdfs:label "Wikimedia sitelinks"@en ;
+    rdfs:comment "Number of Wikipedia language editions with an article; a fame proxy."@en ;
+    rdfs:domain bkg:Person ; rdfs:range xsd:integer .
+bkg:inSeed a owl:DatatypeProperty ; rdfs:label "in seed list"@en ;
+    rdfs:comment "True if the person was in the original Wikidata 'biologist' list."@en ;
+    rdfs:domain bkg:Person ; rdfs:range xsd:boolean .
+bkg:isBiologist a owl:DatatypeProperty ; rdfs:label "is biologist (classifier)"@en ;
+    rdfs:domain bkg:Person ; rdfs:range xsd:boolean .
+bkg:biologistConfidence a owl:DatatypeProperty ; rdfs:label "biologist confidence"@en ;
+    rdfs:domain bkg:Person ; rdfs:range xsd:decimal .
+bkg:biologistCategory a owl:DatatypeProperty ; rdfs:label "biologist category"@en ;
+    rdfs:comment "verified | likely | unverified | mixed_career | other_scientist | non_biologist | fictional"@en ;
+    rdfs:domain bkg:Person ; rdfs:range xsd:string .
+bkg:anomalyFlag a owl:DatatypeProperty ; rdfs:label "data-quality anomaly flag"@en ;
+    rdfs:domain bkg:Person ; rdfs:range xsd:string .
+
+# ------------------------------------------------------------------ provenance
+
+bkg:sourceDataset a owl:DatatypeProperty ;
+    rdfs:label "source dataset"@en ;
+    rdfs:comment "Dataset that contributed this node (e.g. 'biology', 'physics'); multi-valued after a merge."@en ;
+    rdfs:range xsd:string .

@@ -1,0 +1,717 @@
+[
+  {
+    "file": "queries/cypher/01_largest_academic_families.cypher",
+    "title": "Largest doctoral \"academic families\"",
+    "question": "Whose doctoral-advising tree has the most descendants (any depth)?",
+    "query": "// title: Largest doctoral \"academic families\"\n// question: Whose doctoral-advising tree has the most descendants (any depth)?\nMATCH (root:Person)-[:ADVISED*1..]->(d:Person)\nWITH root, count(DISTINCT d) AS descendants\nORDER BY descendants DESC LIMIT 10\nRETURN root.name AS advisor, root.birth_display AS born, descendants\n",
+    "ms": 130,
+    "n_rows": 10,
+    "rows": [
+      {
+        "advisor": "Karl Frantsevich Rouillier",
+        "born": "1814-04-20",
+        "descendants": 60
+      },
+      {
+        "advisor": "Nikolai Severtzov",
+        "born": "1827-11-05",
+        "descendants": 58
+      },
+      {
+        "advisor": "Mikhail Menzbier",
+        "born": "1855-11-04",
+        "descendants": 57
+      },
+      {
+        "advisor": "August Franz Joseph Karl Mayer",
+        "born": "1787-11-02",
+        "descendants": 51
+      },
+      {
+        "advisor": "Philipp Franz von Walther",
+        "born": "1782-01-03",
+        "descendants": 51
+      },
+      {
+        "advisor": "Karl Rudolphi",
+        "born": "1771-07-14",
+        "descendants": 51
+      },
+      {
+        "advisor": "Johannes Peter Müller",
+        "born": "1801-07-14",
+        "descendants": 50
+      },
+      {
+        "advisor": "William Morton Wheeler",
+        "born": "1865-03-19",
+        "descendants": 42
+      },
+      {
+        "advisor": "Sergei Chetverikov",
+        "born": "1880-05-06",
+        "descendants": 41
+      },
+      {
+        "advisor": "Frank M. Carpenter",
+        "born": "1902-09-06",
+        "descendants": 41
+      }
+    ]
+  },
+  {
+    "file": "queries/cypher/02_nobel_lineages.cypher",
+    "title": "Nobel laureates who advised or taught other Nobel laureates",
+    "question": "Which Nobel laureates (Physiology/Medicine or Chemistry) mentored a future laureate?",
+    "query": "// title: Nobel laureates who advised or taught other Nobel laureates\n// question: Which Nobel laureates (Physiology/Medicine or Chemistry) mentored a future laureate?\nMATCH (a:Person)\nWHERE EXISTS { (a)-[:RECEIVED]->(n:Award) WHERE n.qid IN ['Q80061', 'Q44585'] }\nMATCH path = (a)-[:ADVISED|INFLUENCED*1..3]->(b:Person)\nWHERE a <> b AND EXISTS { (b)-[:RECEIVED]->(n:Award) WHERE n.qid IN ['Q80061', 'Q44585'] }\nWITH a, b, min(length(path)) AS hops\nRETURN a.name AS mentor, b.name AS laureate, hops\nORDER BY hops, mentor, laureate LIMIT 25\n",
+    "ms": 86,
+    "n_rows": 25,
+    "rows": [
+      {
+        "mentor": "Albert Claude",
+        "laureate": "Christian de Duve",
+        "hops": 1
+      },
+      {
+        "mentor": "Bernardo Houssay",
+        "laureate": "Luis Federico Leloir",
+        "hops": 1
+      },
+      {
+        "mentor": "Cyril Norman Hinshelwood",
+        "laureate": "Sydney Brenner",
+        "hops": 1
+      },
+      {
+        "mentor": "César Milstein",
+        "laureate": "Georges J. F. Köhler",
+        "hops": 1
+      },
+      {
+        "mentor": "David Baltimore",
+        "laureate": "Gary Ruvkun",
+        "hops": 1
+      },
+      {
+        "mentor": "David Baltimore",
+        "laureate": "Victor Ambros",
+        "hops": 1
+      },
+      {
+        "mentor": "Earl Wilbur Sutherland, Jr.",
+        "laureate": "Ferid Murad",
+        "hops": 1
+      },
+      {
+        "mentor": "Elizabeth Blackburn",
+        "laureate": "Carol Greider",
+        "hops": 1
+      },
+      {
+        "mentor": "Emil von Behring",
+        "laureate": "Johannes Fibiger",
+        "hops": 1
+      },
+      {
+        "mentor": "Frederick Sanger",
+        "laureate": "Elizabeth Blackburn",
+        "hops": 1
+      },
+      {
+        "mentor": "Frederick Sanger",
+        "laureate": "Sydney Brenner",
+        "hops": 1
+      },
+      {
+        "mentor": "H. Robert Horvitz",
+        "laureate": "Gary Ruvkun",
+        "hops": 1
+      },
+      {
+        "mentor": "H. Robert Horvitz",
+        "laureate": "Victor Ambros",
+        "hops": 1
+      },
+      {
+        "mentor": "Jack Szostak",
+        "laureate": "Jennifer Doudna",
+        "hops": 1
+      },
+      {
+        "mentor": "Jacques Monod",
+        "laureate": "Martin Evans",
+        "hops": 1
+      },
+      {
+        "mentor": "James Watson",
+        "laureate": "H. Robert Horvitz",
+        "hops": 1
+      },
+      {
+        "mentor": "James Watson",
+        "laureate": "Mario Capecchi",
+        "hops": 1
+      },
+      {
+        "mentor": "Linus Pauling",
+        "laureate": "William Lipscomb",
+        "hops": 1
+      },
+      {
+        "mentor": "Max Perutz",
+        "laureate": "Francis Crick",
+        "hops": 1
+      },
+      {
+        "mentor": "Max Perutz",
+        "laureate": "John Kendrew",
+        "hops": 1
+      },
+      {
+        "mentor": "Phillip Sharp",
+        "laureate": "Andrew Fire",
+        "hops": 1
+      },
+      {
+        "mentor": "Renato Dulbecco",
+        "laureate": "Susumu Tonegawa",
+        "hops": 1
+      },
+      {
+        "mentor": "Robert Koch",
+        "laureate": "Emil von Behring",
+        "hops": 1
+      },
+      {
+        "mentor": "Robert Koch",
+        "laureate": "Johannes Fibiger",
+        "hops": 1
+      },
+      {
+        "mentor": "Robert Koch",
+        "laureate": "Paul Ehrlich",
+        "hops": 1
+      }
+    ]
+  },
+  {
+    "file": "queries/cypher/03_nobel_alma_maters.cypher",
+    "title": "Universities that educated the most Nobel laureates in this graph",
+    "question": "Where did Nobel Prize in Physiology or Medicine winners study?",
+    "query": "// title: Universities that educated the most Nobel laureates in this graph\n// question: Where did Nobel Prize in Physiology or Medicine winners study?\nMATCH (p:Person)-[:RECEIVED]->(:Award {qid: 'Q80061'})\nMATCH (p)-[:EDUCATED_AT]->(i:Institution)\nRETURN i.name AS institution, count(DISTINCT p) AS laureates,\n       collect(DISTINCT p.name)[..5] AS examples\nORDER BY laureates DESC LIMIT 10\n",
+    "ms": 11,
+    "n_rows": 10,
+    "rows": [
+      {
+        "institution": "Harvard Medical School",
+        "laureates": 6,
+        "examples": [
+          "Gary Ruvkun",
+          "James Rothman",
+          "J. Michael Bishop",
+          "Ralph Steinman",
+          "Daniel Carleton Gajdusek"
+        ]
+      },
+      {
+        "institution": "Columbia University",
+        "laureates": 5,
+        "examples": [
+          "Baruj Benacerraf",
+          "Hermann Joseph Muller",
+          "Konrad Lorenz",
+          "Salvador Luria",
+          "Thomas Hunt Morgan"
+        ]
+      },
+      {
+        "institution": "Massachusetts Institute of Technology",
+        "laureates": 5,
+        "examples": [
+          "Victor Ambros",
+          "Lee Hartwell",
+          "Andrew Fire",
+          "H. Robert Horvitz",
+          "David Baltimore"
+        ]
+      },
+      {
+        "institution": "Cornell University",
+        "laureates": 4,
+        "examples": [
+          "Hermann Joseph Muller",
+          "Jack Szostak",
+          "Barbara McClintock",
+          "George Wells Beadle"
+        ]
+      },
+      {
+        "institution": "California Institute of Technology",
+        "laureates": 4,
+        "examples": [
+          "Lee Hartwell",
+          "Howard Temin",
+          "Daniel Carleton Gajdusek",
+          "Edward B. Lewis"
+        ]
+      },
+      {
+        "institution": "University of Göttingen",
+        "laureates": 4,
+        "examples": [
+          "Max Delbrück",
+          "Hans Krebs",
+          "Robert Koch",
+          "Élie Metchnikoff"
+        ]
+      },
+      {
+        "institution": "University of Cambridge",
+        "laureates": 4,
+        "examples": [
+          "Francis Crick",
+          "Har Gobind Khorana",
+          "Archibald Hill",
+          "Elizabeth Blackburn"
+        ]
+      },
+      {
+        "institution": "University of California, Berkeley",
+        "laureates": 4,
+        "examples": [
+          "Gary Ruvkun",
+          "Hamilton Smith",
+          "Andrew Fire",
+          "Carol Greider"
+        ]
+      },
+      {
+        "institution": "University of Oxford",
+        "laureates": 3,
+        "examples": [
+          "Sydney Brenner",
+          "Luc Montagnier",
+          "Charles Scott Sherrington"
+        ]
+      },
+      {
+        "institution": "University of Freiburg",
+        "laureates": 3,
+        "examples": [
+          "Georges J. F. Köhler",
+          "Paul Ehrlich",
+          "Hans Krebs"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "queries/cypher/04_employers_by_century.cypher",
+    "title": "Top employers of verified biologists, by century the job started",
+    "question": "Which institutions hired biologists, and how has that shifted over time?",
+    "query": "// title: Top employers of verified biologists, by century the job started\n// question: Which institutions hired biologists, and how has that shifted over time?\nMATCH (p:Person {is_biologist: true})-[e:EMPLOYED_BY]->(i:Institution)\nWHERE e.start_year >= 1500  // drops a few malformed qualifier years\nWITH (e.start_year / 100) + 1 AS century, i, count(DISTINCT p) AS people\nORDER BY century, people DESC\nWITH century, collect({institution: i.name, people: people})[..3] AS top3\nRETURN century, top3 ORDER BY century\n",
+    "ms": 35,
+    "n_rows": 5,
+    "rows": [
+      {
+        "century": 17,
+        "top3": [
+          {
+            "institution": "Leiden University",
+            "people": 5
+          },
+          {
+            "institution": "Collegium Chirurgicum Amstelaedamense",
+            "people": 1
+          },
+          {
+            "institution": "Royal Society of London",
+            "people": 1
+          }
+        ]
+      },
+      {
+        "century": 18,
+        "top3": [
+          {
+            "institution": "Athenaeum Illustre of Amsterdam",
+            "people": 2
+          },
+          {
+            "institution": "Ferme générale",
+            "people": 1
+          },
+          {
+            "institution": "University of Pavia",
+            "people": 1
+          }
+        ]
+      },
+      {
+        "century": 19,
+        "top3": [
+          {
+            "institution": "University of Wrocław",
+            "people": 6
+          },
+          {
+            "institution": "Saint Petersburg State University",
+            "people": 5
+          },
+          {
+            "institution": "Lomonosov Moscow State University",
+            "people": 5
+          }
+        ]
+      },
+      {
+        "century": 20,
+        "top3": [
+          {
+            "institution": "Stanford University",
+            "people": 16
+          },
+          {
+            "institution": "University of California, Berkeley",
+            "people": 15
+          },
+          {
+            "institution": "University of Cambridge",
+            "people": 13
+          }
+        ]
+      },
+      {
+        "century": 21,
+        "top3": [
+          {
+            "institution": "University of California, Berkeley",
+            "people": 15
+          },
+          {
+            "institution": "Harvard University",
+            "people": 15
+          },
+          {
+            "institution": "University of Oxford",
+            "people": 13
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "queries/cypher/05_field_cooccurrence.cypher",
+    "title": "Fields of work that co-occur on the same person",
+    "question": "Which pairs of fields are most often combined by one biologist?",
+    "query": "// title: Fields of work that co-occur on the same person\n// question: Which pairs of fields are most often combined by one biologist?\nMATCH (f1:Field)<-[:WORKS_IN]-(p:Person {is_biologist: true})-[:WORKS_IN]->(f2:Field)\nWHERE f1.name < f2.name\nRETURN f1.name AS field_a, f2.name AS field_b, count(p) AS people\nORDER BY people DESC LIMIT 10\n",
+    "ms": 54,
+    "n_rows": 10,
+    "rows": [
+      {
+        "field_a": "biology",
+        "field_b": "zoology",
+        "people": 74
+      },
+      {
+        "field_a": "biology",
+        "field_b": "ecology",
+        "people": 70
+      },
+      {
+        "field_a": "biology",
+        "field_b": "botany",
+        "people": 54
+      },
+      {
+        "field_a": "biology",
+        "field_b": "genetics",
+        "people": 45
+      },
+      {
+        "field_a": "biochemistry",
+        "field_b": "biology",
+        "people": 37
+      },
+      {
+        "field_a": "entomology",
+        "field_b": "zoology",
+        "people": 25
+      },
+      {
+        "field_a": "biology",
+        "field_b": "evolutionary biology",
+        "people": 25
+      },
+      {
+        "field_a": "biology",
+        "field_b": "entomology",
+        "people": 24
+      },
+      {
+        "field_a": "botany",
+        "field_b": "zoology",
+        "people": 24
+      },
+      {
+        "field_a": "botany",
+        "field_b": "mycology",
+        "people": 23
+      }
+    ]
+  },
+  {
+    "file": "queries/cypher/06_darwin_shortest_path.cypher",
+    "title": "Shortest mentorship/influence chain from Darwin to Watson",
+    "question": "How many advising, teaching or influence hops separate Charles Darwin from James Watson?",
+    "query": "// title: Shortest mentorship/influence chain from Darwin to Watson\n// question: How many advising, teaching or influence hops separate Charles Darwin from James Watson?\nMATCH (a:Person {qid: 'Q1035'}), (b:Person {qid: 'Q83333'})\nMATCH path = shortestPath((a)-[:ADVISED|STUDENT_OF|INFLUENCED*..12]-(b))\nRETURN length(path) AS hops,\n       [n IN nodes(path) | n.name] AS chain,\n       [r IN relationships(path) | type(r)] AS relations\n",
+    "ms": 9,
+    "n_rows": 1,
+    "rows": [
+      {
+        "hops": 10,
+        "chain": [
+          "Charles Darwin",
+          "Peregrín Casanova",
+          "Ernst Haeckel",
+          "Johannes Peter Müller",
+          "Hermann von Helmholtz",
+          "Friedrich Goltz",
+          "Jacques Loeb",
+          "John Howard Northrop",
+          "Thomas Hunt Morgan",
+          "Hermann Joseph Muller",
+          "James Watson"
+        ],
+        "relations": [
+          "INFLUENCED",
+          "INFLUENCED",
+          "ADVISED",
+          "STUDENT_OF",
+          "ADVISED",
+          "ADVISED",
+          "ADVISED",
+          "ADVISED",
+          "ADVISED",
+          "STUDENT_OF"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "queries/cypher/07_migration_flows.cypher",
+    "title": "Cross-border migration: country of birth -> country of death",
+    "question": "Where did biologists who died abroad come from and go to?",
+    "query": "// title: Cross-border migration: country of birth -> country of death\n// question: Where did biologists who died abroad come from and go to?\nMATCH (p:Person {is_biologist: true})-[:BORN_IN]->(:Place)-[:LOCATED_IN]->(c1:Country),\n      (p)-[:DIED_IN]->(:Place)-[:LOCATED_IN]->(c2:Country)\nWHERE c1 <> c2\nRETURN c1.name AS born_in, c2.name AS died_in, count(DISTINCT p) AS people\nORDER BY people DESC LIMIT 10\n",
+    "ms": 26,
+    "n_rows": 10,
+    "rows": [
+      {
+        "born_in": "United Kingdom",
+        "died_in": "United States",
+        "people": 25
+      },
+      {
+        "born_in": "Ukraine",
+        "died_in": "Russia",
+        "people": 20
+      },
+      {
+        "born_in": "Germany",
+        "died_in": "United States",
+        "people": 20
+      },
+      {
+        "born_in": "Poland",
+        "died_in": "Germany",
+        "people": 20
+      },
+      {
+        "born_in": "United Kingdom",
+        "died_in": "Australia",
+        "people": 13
+      },
+      {
+        "born_in": "Canada",
+        "died_in": "United States",
+        "people": 11
+      },
+      {
+        "born_in": "United Kingdom",
+        "died_in": "New Zealand",
+        "people": 9
+      },
+      {
+        "born_in": "Russia",
+        "died_in": "Ukraine",
+        "people": 9
+      },
+      {
+        "born_in": "United Kingdom",
+        "died_in": "Canada",
+        "people": 9
+      },
+      {
+        "born_in": "Austria",
+        "died_in": "United States",
+        "people": 8
+      }
+    ]
+  },
+  {
+    "file": "queries/cypher/08_women_by_century.cypher",
+    "title": "Share of women among biologists, by birth century",
+    "question": "How has representation of women in the Wikidata biologist set changed?",
+    "query": "// title: Share of women among biologists, by birth century\n// question: How has representation of women in the Wikidata biologist set changed?\nMATCH (p:Person {is_biologist: true, in_seed: true})\nWHERE p.birth_year IS NOT NULL AND p.gender IS NOT NULL AND p.birth_year >= 1600\nWITH (p.birth_year / 100) + 1 AS century,\n     count(*) AS people,\n     sum(CASE WHEN p.gender = 'female' THEN 1 ELSE 0 END) AS women\nRETURN century, people, women, round(100.0 * women / people, 1) AS pct_women\nORDER BY century\n",
+    "ms": 26,
+    "n_rows": 4,
+    "rows": [
+      {
+        "century": 17,
+        "people": 24,
+        "women": 0,
+        "pct_women": 0
+      },
+      {
+        "century": 18,
+        "people": 122,
+        "women": 3,
+        "pct_women": 2.5
+      },
+      {
+        "century": 19,
+        "people": 926,
+        "women": 97,
+        "pct_women": 10.5
+      },
+      {
+        "century": 20,
+        "people": 3181,
+        "women": 830,
+        "pct_women": 26.1
+      }
+    ]
+  },
+  {
+    "file": "queries/cypher/09_famous_non_biologists.cypher",
+    "title": "Most-famous people in the source list who are not biologists",
+    "question": "Which entries in the 'biologist' list did the classifier reject, ranked by Wikipedia sitelinks?",
+    "query": "// title: Most-famous people in the source list who are not biologists\n// question: Which entries in the 'biologist' list did the classifier reject, ranked by Wikipedia sitelinks?\nMATCH (p:Person {in_seed: true})\nWHERE p.biologist_category IN ['non_biologist', 'fictional', 'other_scientist']\nRETURN p.name AS name, p.description AS description, p.biologist_category AS category,\n       p.is_biologist_confidence AS confidence, p.sitelinks AS sitelinks\nORDER BY p.sitelinks DESC LIMIT 10\n",
+    "ms": 14,
+    "n_rows": 10,
+    "rows": [
+      {
+        "name": "Maria Montessori",
+        "description": "Italian physician and educator (1870-1952)",
+        "category": "other_scientist",
+        "confidence": 0.2,
+        "sitelinks": 109
+      },
+      {
+        "name": "Giovanni Domenico Cassini",
+        "description": "Italian/French mathematician, astronomer, engineer, and astrologer (*1625 – †1712)",
+        "category": "other_scientist",
+        "confidence": 0.2,
+        "sitelinks": 78
+      },
+      {
+        "name": "Tedros Adhanom Ghebreyesus",
+        "description": "Ethiopian and politician, Director-General of the World Health Organization",
+        "category": "non_biologist",
+        "confidence": 0.35,
+        "sitelinks": 76
+      },
+      {
+        "name": "Talcott Parsons",
+        "description": "American sociologist (1902 – 1979)",
+        "category": "other_scientist",
+        "confidence": 0.2,
+        "sitelinks": 63
+      },
+      {
+        "name": "Raimonds Vējonis",
+        "description": "ninth president of Latvia",
+        "category": "non_biologist",
+        "confidence": 0.05,
+        "sitelinks": 58
+      },
+      {
+        "name": "Laura Bassi",
+        "description": "Italian physicist (1711-1778)",
+        "category": "other_scientist",
+        "confidence": 0.5,
+        "sitelinks": 58
+      },
+      {
+        "name": "Lyudmila Ulitskaya",
+        "description": "Russian writer",
+        "category": "non_biologist",
+        "confidence": 0.05,
+        "sitelinks": 51
+      },
+      {
+        "name": "Vivek Ramaswamy",
+        "description": "American businessman (born 1985)",
+        "category": "non_biologist",
+        "confidence": 0.05,
+        "sitelinks": 45
+      },
+      {
+        "name": "Roberta Bondar",
+        "description": "Canadian astronaut",
+        "category": "other_scientist",
+        "confidence": 0.5,
+        "sitelinks": 43
+      },
+      {
+        "name": "Zurab Zhvania",
+        "description": "Prime Minister of Georgia (1963-2005)",
+        "category": "non_biologist",
+        "confidence": 0.05,
+        "sitelinks": 42
+      }
+    ]
+  },
+  {
+    "file": "queries/cypher/10_age_at_major_awards.cypher",
+    "title": "Age at receiving major biology awards",
+    "question": "How old were laureates when they received the most prestigious prizes?",
+    "query": "// title: Age at receiving major biology awards\n// question: How old were laureates when they received the most prestigious prizes?\nMATCH (p:Person)-[r:RECEIVED]->(a:Award)\nWHERE a.qid IN ['Q80061', 'Q44585', 'Q1031994', 'Q737051'] AND r.year IS NOT NULL\n  AND p.birth_year IS NOT NULL AND p.birth_precision IN ['day', 'month', 'year']\nWITH a, r.year - p.birth_year AS age\nRETURN a.name AS award, count(*) AS laureates, min(age) AS youngest,\n       round(avg(age), 1) AS mean_age, percentileDisc(age, 0.5) AS median_age, max(age) AS oldest\nORDER BY laureates DESC\n",
+    "ms": 45,
+    "n_rows": 4,
+    "rows": [
+      {
+        "award": "Canada Gairdner International Award",
+        "laureates": 94,
+        "youngest": 35,
+        "mean_age": 56.4,
+        "median_age": 56,
+        "oldest": 77
+      },
+      {
+        "award": "Nobel Prize in Physiology or Medicine",
+        "laureates": 81,
+        "youngest": 34,
+        "mean_age": 59.5,
+        "median_age": 60,
+        "oldest": 87
+      },
+      {
+        "award": "National Medal of Science",
+        "laureates": 71,
+        "youngest": 45,
+        "mean_age": 68.7,
+        "median_age": 68,
+        "oldest": 89
+      },
+      {
+        "award": "Nobel Prize in Chemistry",
+        "laureates": 28,
+        "youngest": 39,
+        "mean_age": 58.2,
+        "median_age": 56,
+        "oldest": 80
+      }
+    ]
+  }
+]
