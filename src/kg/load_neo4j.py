@@ -74,8 +74,21 @@ SET e += r.props
 """
 
 
+def load_dotenv(path: Path = Path(".env")) -> None:
+    """Load ``KEY=value`` lines from a local ``.env`` (gitignored) without overriding env."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        os.environ.setdefault(key.strip(), value.strip().strip("'\""))
+
+
 def driver_from_env() -> Driver:
-    """Create a driver from ``NEO4J_*`` env vars (defaults match docker-compose)."""
+    """Create a driver from ``NEO4J_*`` env vars or ``.env`` (defaults match docker-compose)."""
+    load_dotenv()
     uri = os.environ.get("NEO4J_URI", "bolt://localhost:7688")
     user = os.environ.get("NEO4J_USER", "neo4j")
     pwd = os.environ.get("NEO4J_PASSWORD", "biokg-local-dev")
