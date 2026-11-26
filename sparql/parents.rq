@@ -1,0 +1,6 @@
+# Direct subclass-of (P279) and part-of (P361) parents. The transitive closure is
+# computed locally with a depth limit: WDQS times out on (P279|P361)* for biology.
+SELECT ?item ?parent WHERE {
+  VALUES ?item { {{ITEMS}} }
+  ?item wdt:P279|wdt:P361 ?parent .
+}

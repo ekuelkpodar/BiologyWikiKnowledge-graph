@@ -1,0 +1,84 @@
+qid,label,gold_is_biologist,ambiguous,note,split
+Q18510486,Guntis Belēvičs,0,0,politician and physician; no biology career,dev
+Q19382,Lizard,0,0,fictional (Marvel),dev
+Q17626549,Edward Edinborough Chamberlain,1,0,plant pathologist,dev
+Q87774783,Walter Leal Filho,0,1,sustainability / climate-change scientist,dev
+Q461161,Rosalie Bertell,0,1,epidemiologist (radiation health); other science,dev
+Q6415173,Kiril Bratanov,1,0,reproductive immunology,dev
+Q203913,Talcott Parsons,0,0,sociologist,dev
+Q43124022,Teresa Lambe,1,0,vaccinologist / immunology,dev
+Q103598,Luc Montagnier,1,0,virologist,dev
+Q4272245,Auguste Lumière,1,1,engineer/industrialist; intro also lists biologist (later medical research),dev
+Q52600489,Phillip D. Zamore,1,0,molecular biologist,dev
+Q106794717,Miranda,0,0,fictional (Resident Evil),dev
+Q3276998,Mohammad Karamudini,0,1,science writer / biology educator rather than researcher,dev
+Q1333802,Giuseppe Brotzu,1,0,microbiologist (cephalosporins) and politician,dev
+Q33058075,Albert J. Fornace Jr.,1,0,oncology / molecular & cellular biology,dev
+Q61944927,Eileen Shore,1,0,geneticist,dev
+Q6543666,Lidia Istrati,0,0,writer/politician; biology PhD only,dev
+Q18720155,Andras Nagy,1,0,stem-cell researcher,dev
+Q36988124,Thomas L. Kieft,1,0,environmental microbiologist,dev
+Q30118131,Frank P. Ryan,1,0,physician and evolutionary biologist,dev
+Q4750440,Ana María Rodríguez,0,0,children's science author,dev
+Q16171986,Mykhailo Holubets,1,0,environmental scientist (ecology) and politician,dev
+Q121141386,Elisabeth Valerio,0,0,businesswoman and politician,dev
+Q6957569,Nader Pourmand,1,1,biomolecular engineering,dev
+Q2315360,Srđa Popović,0,0,political activist,dev
+Q112861149,Tom Mustill,0,0,nature documentary producer,dev
+Q6893362,Mohammed Sultan Khan Ghauri,1,0,entomologist,dev
+Q102004,F. Wolfgang Schnell,1,0,applied genetics and plant breeding,dev
+Q1373022,Eugen von Ransonnet,1,1,painter/diplomat; intro lists biologist and explorer,dev
+Q302534,Mister Sinister,0,0,fictional (Marvel),dev
+Q55451426,Kimberly K. Arcand,0,0,astronomy science communicator,dev
+Q29653479,Clemens Arvay,0,0,non-fiction author,dev
+Q32239755,Philip L. Townes,1,0,human geneticist / embryologist,dev
+Q699410,Eugene Sledge,1,1,memoirist; long career as a biology professor (not stated in intro),dev
+Q27663509,Rajesh Sudhir Gokhale,1,0,chemical biologist,dev
+Q3191447,Victor Jacob Koningsberger,1,0,botanist,dev
+Q2778330,Nicolae Cajal,1,1,physician; led virology research (not stated in intro),dev
+Q7347988,Robert Neill,0,0,novelist,dev
+Q5362896,Elizabeth H. Roberts,0,0,politician,dev
+Q6133256,James E. Womack,1,0,biologist,dev
+Q6766787,Mark Borodovsky,1,0,bioinformatics / computational genomics,dev
+Q74262487,Nicole Buckley,1,0,life-sciences chief scientist,dev
+Q4764738,Animal-Vegetable-Mineral Man,0,0,fictional (DC),dev
+Q5818156,Maya Fernández,0,1,biologist/veterinarian by training; career in politics,dev
+Q16199659,Jaguar,0,0,fictional (Archie Comics),dev
+Q319444,Aimo Cajander,1,0,botanist and forestry professor; later prime minister,dev
+Q3703198,David Goeddel,1,0,molecular biologist,dev
+Q124569451,Suzanne E. Fenton,1,0,endocrinology / reproductive physiology,dev
+Q66360144,Effa Funk Muhse,1,0,biologist,dev
+Q11246237,Marc H. Bornstein,0,0,developmental psychologist,dev
+Q15990394,Hubert Walter,1,0,anthropologist and human biologist,dev
+Q50732000,Maria R. Servedio,1,0,evolutionary biologist,dev
+Q5293133,Don Melnick,1,0,conservation biologist,dev
+Q4828385,Avery Gilbert,0,0,sensory psychologist,test
+Q21228464,Richard Cannings,1,0,biologist (ornithology) and author before politics,test
+Q5294045,Donald Boesch,1,0,marine science professor,test
+Q43401816,Jeffrey Zink,0,1,research is inorganic/materials chemistry,test
+Q911040,Themistocles Zammit,0,1,archaeologist/chemist/physician,test
+Q106975980,Gabriela Jiménez,0,1,biologist by training; career in politics,test
+Q2441886,Wacław Berent,0,0,novelist; natural-science PhD only,test
+Q50669270,Uwe B. Sleytr,1,0,microbiology professor,test
+Q921355,Erik Adolf von Willebrand,0,1,physician (hematology),test
+Q81127,Antoine Béchamp,0,1,chemist; microbiology rivalry with Pasteur,test
+Q6067115,Paul B. Weisz,0,0,chemist,test
+Q1647955,Karl Mandl,1,0,botanist and entomologist,test
+Q6171652,Jean Vieuchange,0,0,adventurer and physician,test
+Q2461334,Marijke Vos,0,0,politician,test
+Q8039941,Wylie Vale,1,0,endocrinologist (hormone research),test
+Q2037659,Georges Beuchat,0,0,inventor/diver/businessman,test
+Q112876071,Frederick Wilson,0,1,hunter and amateur naturalist,test
+Q5619832,Guram Mchedlidze,1,0,palaeobiologist,test
+Q468803,Cristina Garmendia,0,1,biologist by training; biotech business and politics,test
+Q5563429,Giorgi Khachidze,0,0,politician,test
+Q87668956,Andrew C Oates,1,0,developmental biologist,test
+Q425771,Raymond Gosling,1,1,physicist; DNA X-ray crystallography (biophysics),test
+Q6285019,Joseph Lord,0,0,pastor,test
+Q78234261,Nanako Shigesada,1,0,mathematical biology / theoretical ecology,test
+Q2926429,Bruce Hyer,0,1,politician and businessman; ecologist,test
+Q21523475,Susanna Phelps Gage,1,0,embryologist,test
+Q15994704,Wolf Reik,1,0,molecular biologist,test
+Q1764761,Monika Hilker,1,0,zoologist,test
+Q22001181,Frederick Gordon Spear,1,0,physician turned radiobiologist,test
+Q4761072,Andy Muirhead,0,0,broadcaster,test

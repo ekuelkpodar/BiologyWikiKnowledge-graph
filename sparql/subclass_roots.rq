@@ -1,0 +1,7 @@
+# Which curated root classes is each item a (transitive) subclass of?
+# Used for occupations (P106 values) and instance-of types (P31 values).
+SELECT ?item ?root WHERE {
+  VALUES ?item { {{ITEMS}} }
+  VALUES ?root { {{ROOTS}} }
+  ?item wdt:P279* ?root .
+}

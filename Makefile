@@ -1,7 +1,7 @@
 PY := uv run python
-.PHONY: all setup clean-data enrich enrich-offline test lint fmt
+.PHONY: all setup clean-data enrich enrich-offline validate test lint fmt
 
-all: clean-data enrich
+all: clean-data enrich validate
 
 setup:
 	uv venv --python 3.11
@@ -19,6 +19,11 @@ data/processed/persons.parquet: data/interim/people_clean.parquet src/kg/enrich.
 
 enrich-offline:
 	$(PY) -m kg.enrich --offline
+
+## Phase 3 — biologist classifier, anomalies, entity checks, docs/data_quality.md
+validate: data/processed/persons_validated.parquet
+data/processed/persons_validated.parquet: data/processed/persons.parquet src/kg/validate.py data/gold/biologist_gold.csv
+	$(PY) -m kg.validate
 
 test:
 	uv run pytest -q

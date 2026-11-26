@@ -131,10 +131,19 @@ class WikidataSparql:
         return [{k: _simplify(v) for k, v in b.items()} for b in data["results"]["bindings"]]
 
     def run_batched(
-        self, template_name: str, qids: Iterable[str], batch_size: int = 200
+        self,
+        template_name: str,
+        qids: Iterable[str],
+        batch_size: int = 200,
+        extra: dict[str, str] | None = None,
     ) -> list[dict[str, str]]:
-        """Fill ``{{ITEMS}}`` in ``sparql/<template_name>.rq`` batch by batch."""
+        """Fill ``{{ITEMS}}`` in ``sparql/<template_name>.rq`` batch by batch.
+
+        ``extra`` maps other ``{{PLACEHOLDER}}`` names to literal SPARQL text.
+        """
         template = (self.sparql_dir / f"{template_name}.rq").read_text()
+        for k, v in (extra or {}).items():
+            template = template.replace("{{" + k + "}}", v)
         ids = sorted(set(qids), key=lambda q: (len(q), q))
         out: list[dict[str, str]] = []
         n = (len(ids) + batch_size - 1) // batch_size

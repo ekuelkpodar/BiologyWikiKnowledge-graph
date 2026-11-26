@@ -1,0 +1,995 @@
+{
+  "seed_people": 5379,
+  "headline": {
+    "not_biologists": 366,
+    "not_biologists_pct": 6.8,
+    "mixed_career": 75,
+    "mixed_career_pct": 1.39,
+    "not_biologist_or_mixed_pct": 8.2,
+    "upper_bound": 566,
+    "upper_bound_pct": 10.5,
+    "definition": "not_biologists = fictional + non_human + non_biologist (primary identity outside science, weak biology evidence) + other_scientist (primary identity in another science, weak biology evidence). mixed_career = strong biology evidence plus a primary identity outside science. unverified = too little evidence either way (counted as biologists).",
+    "unverified": 125
+  },
+  "classifier": {
+    "category_counts": {
+      "verified_biologist": 4139,
+      "likely_biologist": 674,
+      "non_biologist": 248,
+      "unverified": 125,
+      "other_scientist": 113,
+      "mixed_career": 75,
+      "fictional": 5
+    },
+    "confidence_histogram": {
+      "(-0.01, 0.2]": 308,
+      "(0.2, 0.35]": 310,
+      "(0.35, 0.6]": 845,
+      "(0.6, 0.8]": 2005,
+      "(0.8, 1.0]": 1911
+    },
+    "thresholds": {
+      "biologist": 0.35,
+      "verified": 0.6,
+      "strong_bio_evidence": 0.45
+    },
+    "people_with_occupation_category": {
+      "biology": 5377,
+      "other_science": 2719,
+      "other": 880,
+      "arts_media": 511,
+      "politics_law_military": 454,
+      "business": 96,
+      "sport": 50
+    },
+    "occupation_classes_by_category": {
+      "other_science": 273,
+      "other": 266,
+      "biology": 174,
+      "arts_media": 99,
+      "politics_law_military": 79,
+      "business": 38,
+      "sport": 37
+    }
+  },
+  "examples": {
+    "fictional": [
+      {
+        "qid": "Q19382",
+        "label": "Lizard",
+        "description": "fictional character in Marvel Comics",
+        "confidence": 0.0,
+        "occupations": [
+          "medical officer",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q302534",
+        "label": "Mister Sinister",
+        "description": "fictional character in Marvel Comics",
+        "confidence": 0.0,
+        "occupations": [
+          "obstetrician",
+          "geneticist",
+          "teacher",
+          "socialite",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q4764738",
+        "label": "Animal-Vegetable-Mineral Man",
+        "description": "DC Comics villain",
+        "confidence": 0.0,
+        "occupations": [
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q106794717",
+        "label": "Miranda",
+        "description": "fictional character from Resident Evil Village",
+        "confidence": 0.0,
+        "occupations": [
+          "priestess",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q16199659",
+        "label": "Jaguar",
+        "description": "superhero published by Archie Comics",
+        "confidence": 0.0,
+        "occupations": [
+          "superhero",
+          "biologist"
+        ]
+      }
+    ],
+    "non_human": [],
+    "non_biologist": [
+      {
+        "qid": "Q16196017",
+        "label": "Tedros Adhanom Ghebreyesus",
+        "description": "Ethiopian and politician, Director-General of the World Health Organization",
+        "confidence": 0.35,
+        "occupations": [
+          "immunologist",
+          "malariologist",
+          "microbiologist",
+          "politician",
+          "minister",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q2416022",
+        "label": "Raimonds Vējonis",
+        "description": "ninth president of Latvia",
+        "confidence": 0.05,
+        "occupations": [
+          "politician",
+          "minister",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q266661",
+        "label": "Lyudmila Ulitskaya",
+        "description": "Russian writer",
+        "confidence": 0.05,
+        "occupations": [
+          "prose writer",
+          "human rights defender",
+          "screenwriter",
+          "translator",
+          "writer",
+          "children's writer",
+          "dramaturge",
+          "social activist"
+        ]
+      },
+      {
+        "qid": "Q27881473",
+        "label": "Vivek Ramaswamy",
+        "description": "American businessman (born 1985)",
+        "confidence": 0.05,
+        "occupations": [
+          "entrepreneur",
+          "podcaster",
+          "pundit",
+          "politician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q312493",
+        "label": "Zurab Zhvania",
+        "description": "Prime Minister of Georgia (1963-2005)",
+        "confidence": 0.05,
+        "occupations": [
+          "official",
+          "politician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q382101",
+        "label": "Mia Couto",
+        "description": "Mozambican writer",
+        "confidence": 0.05,
+        "occupations": [
+          "journalist",
+          "writer",
+          "author",
+          "children's writer",
+          "poet",
+          "editor-in-chief",
+          "novelist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q521729",
+        "label": "Cheikh Anta Diop",
+        "description": "Senegalese politician, essayist (1923–1986)",
+        "confidence": 0.25,
+        "occupations": [
+          "astronomer",
+          "Egyptologist",
+          "linguist",
+          "university teacher",
+          "nuclear physicist",
+          "naturalist",
+          "theorist",
+          "historian"
+        ]
+      },
+      {
+        "qid": "Q263398",
+        "label": "Sarah Kirsch",
+        "description": "German poet (1935–2013)",
+        "confidence": 0.05,
+        "occupations": [
+          "painter",
+          "translator",
+          "writer",
+          "children's writer",
+          "poet",
+          "librettist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q385329",
+        "label": "Severn Cullis-Suzuki",
+        "description": "environmental activist and writer",
+        "confidence": 0.2,
+        "occupations": [
+          "presenter",
+          "referent",
+          "environmentalist",
+          "writer",
+          "author",
+          "climate activist",
+          "biologist",
+          "television presenter"
+        ]
+      },
+      {
+        "qid": "Q251286",
+        "label": "Niccolò Ammaniti",
+        "description": "Italian writer (1966)",
+        "confidence": 0.05,
+        "occupations": [
+          "film director",
+          "screenwriter",
+          "writer",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q6774178",
+        "label": "Marta Torrejón",
+        "description": "Spanish footballer",
+        "confidence": 0.05,
+        "occupations": [
+          "biologist",
+          "association football player"
+        ]
+      },
+      {
+        "qid": "Q472232",
+        "label": "Robert Kerr",
+        "description": "Scottish scientific writer and translator (1757–1813)",
+        "confidence": 0.4,
+        "occupations": [
+          "linguist",
+          "historian",
+          "translator",
+          "zoologist",
+          "writer",
+          "physician",
+          "surgeon",
+          "biologist"
+        ]
+      }
+    ],
+    "other_scientist": [
+      {
+        "qid": "Q131117",
+        "label": "Maria Montessori",
+        "description": "Italian physician and educator (1870-1952)",
+        "confidence": 0.2,
+        "occupations": [
+          "essayist",
+          "pedagogue",
+          "physician",
+          "philosopher",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q14279",
+        "label": "Giovanni Domenico Cassini",
+        "description": "Italian/French mathematician, astronomer, engineer, and astrologer (*1625 – †1712)",
+        "confidence": 0.2,
+        "occupations": [
+          "astronomer",
+          "astrologer",
+          "mathematician",
+          "selenographer",
+          "surveyor",
+          "engineer",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q203913",
+        "label": "Talcott Parsons",
+        "description": "American sociologist (1902 – 1979)",
+        "confidence": 0.2,
+        "occupations": [
+          "university teacher",
+          "sociologist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q541652",
+        "label": "Laura Bassi",
+        "description": "Italian physicist (1711-1778)",
+        "confidence": 0.5,
+        "occupations": [
+          "anatomist",
+          "university teacher",
+          "physicist",
+          "mathematician",
+          "professor of philosophy",
+          "philosopher",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q258385",
+        "label": "Roberta Bondar",
+        "description": "Canadian astronaut",
+        "confidence": 0.5,
+        "occupations": [
+          "astronaut",
+          "photographer",
+          "physician",
+          "neurologist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q382150",
+        "label": "Leonid Kadeniuk",
+        "description": "Ukrainian cosmonaut (1951-2018)",
+        "confidence": 0.35,
+        "occupations": [
+          "astronaut",
+          "adviser",
+          "military personnel",
+          "test pilot",
+          "engineer",
+          "politician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q7421764",
+        "label": "Sara Seager",
+        "description": "Canadian astronomer and planetary scientist",
+        "confidence": 0.5,
+        "occupations": [
+          "astronomer",
+          "university teacher",
+          "physicist",
+          "astrophysicist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q77686",
+        "label": "Theodor Escherich",
+        "description": "Austrian doctor (1857–1911)",
+        "confidence": 0.5,
+        "occupations": [
+          "bacteriologist",
+          "university teacher",
+          "pediatrician",
+          "physician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q29527",
+        "label": "Jan Davis",
+        "description": "American engineer and astronaut",
+        "confidence": 0.2,
+        "occupations": [
+          "astronaut",
+          "engineer",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q541964",
+        "label": "Jacques de Morgan",
+        "description": "French mining engineer, geologist, and archaeologist (1857–1924)",
+        "confidence": 0.2,
+        "occupations": [
+          "Egyptologist",
+          "civil engineer",
+          "mining engineer",
+          "numismatist",
+          "archaeologist",
+          "anthropologist",
+          "geologist",
+          "engineer"
+        ]
+      },
+      {
+        "qid": "Q215979",
+        "label": "Johann Beckmann",
+        "description": "German philosopher, economist and agronomist",
+        "confidence": 0.35,
+        "occupations": [
+          "technologist",
+          "university teacher",
+          "physicist",
+          "historian of technology",
+          "agronomist",
+          "economist",
+          "professor",
+          "Freemason"
+        ]
+      },
+      {
+        "qid": "Q3329196",
+        "label": "Sergey Ryazansky",
+        "description": "Russian cosmonaut",
+        "confidence": 0.35,
+        "occupations": [
+          "astronaut",
+          "biochemist",
+          "chemist",
+          "biologist"
+        ]
+      }
+    ],
+    "mixed_career": [
+      {
+        "qid": "Q46795",
+        "label": "Wangari Muta Maathai",
+        "description": "Kenyan environmentalist and politician who won the Nobel Peace Prize in 2004 (1940–2011)",
+        "confidence": 0.2,
+        "occupations": [
+          "philanthropist",
+          "environmentalist",
+          "teacher",
+          "politician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q76738",
+        "label": "Athanasius Kircher",
+        "description": "German Jesuit scholar (1601 or 1602-1680)",
+        "confidence": 0.4,
+        "occupations": [
+          "museologist",
+          "astronomer",
+          "Egyptologist",
+          "linguist",
+          "musicologist",
+          "music theorist",
+          "university teacher",
+          "physicist"
+        ]
+      },
+      {
+        "qid": "Q293497",
+        "label": "Al-Jahiz",
+        "description": "Arabic writer (776–869)",
+        "confidence": 0.25,
+        "occupations": [
+          "philologist",
+          "historian",
+          "zoologist",
+          "writer",
+          "literary critic",
+          "philosopher",
+          "poet",
+          "intellectual"
+        ]
+      },
+      {
+        "qid": "Q315143",
+        "label": "John Boyd Orr",
+        "description": "Scottish nutritionist, Director-General of the United Nations Food and Agriculture Organization (1880-1971)",
+        "confidence": 0.35,
+        "occupations": [
+          "director general",
+          "university teacher",
+          "physician",
+          "politician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q354534",
+        "label": "David Suzuki",
+        "description": "Canadian popular scientist and environmental activist",
+        "confidence": 0.35,
+        "occupations": [
+          "journalist",
+          "zoologist",
+          "environmentalist",
+          "writer",
+          "science writer",
+          "climate activist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q287953",
+        "label": "Jean Rostand",
+        "description": "French writer (1894–1977)",
+        "confidence": 0.35,
+        "occupations": [
+          "historian",
+          "writer",
+          "philosopher",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q319444",
+        "label": "Aimo Cajander",
+        "description": "Finnish forest scientist and politician (1879-1943)",
+        "confidence": 0.25,
+        "occupations": [
+          "professor",
+          "university teacher",
+          "forestry scientist",
+          "head of government",
+          "botanist",
+          "writer",
+          "politician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q120664",
+        "label": "Nikolay Danilevsky",
+        "description": "Russian academic (1822-1885)",
+        "confidence": 0.35,
+        "occupations": [
+          "naturalist",
+          "economist",
+          "cultural studies scholar",
+          "historian",
+          "sociologist",
+          "writer",
+          "anthropologist",
+          "philosopher"
+        ]
+      },
+      {
+        "qid": "Q515008",
+        "label": "Robert Chambers",
+        "description": "Scottish publisher and writer (1802–1871)",
+        "confidence": 0.35,
+        "occupations": [
+          "naturalist",
+          "historian",
+          "publisher",
+          "writer",
+          "geologist",
+          "biographer",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q2366381",
+        "label": "Sunetra Gupta",
+        "description": "Indian novelist and epidemiologist",
+        "confidence": 0.2,
+        "occupations": [
+          "epidemiologist",
+          "university teacher",
+          "translator",
+          "writer",
+          "physician",
+          "novelist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q7765045",
+        "label": "Julia Serano",
+        "description": "American writer and activist",
+        "confidence": 0.45,
+        "occupations": [
+          "LGBTQ rights activist",
+          "biochemist",
+          "writer",
+          "author",
+          "musician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q970550",
+        "label": "Eric Lander",
+        "description": "director of the Office of Science and Technology Policy and Science Advisor to the President",
+        "confidence": 0.5,
+        "occupations": [
+          "epidemiologist",
+          "university teacher",
+          "mathematician",
+          "economist",
+          "zoologist",
+          "biologist",
+          "biotechnologist"
+        ]
+      }
+    ],
+    "unverified": [
+      {
+        "qid": "Q724418",
+        "label": "Matthias Hedenstrom",
+        "description": "Russian explorer of Northern Siberia of Swedish origin (1780-1845)",
+        "confidence": 0.3,
+        "occupations": [
+          "explorer",
+          "writer",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q2037659",
+        "label": "Georges Beuchat",
+        "description": "Schuba dive pioneer (1910–1991)",
+        "confidence": 0.3,
+        "occupations": [
+          "businessperson",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q582964",
+        "label": "Charles Dadant",
+        "description": "American beekeeper (1817–1902)",
+        "confidence": 0.3,
+        "occupations": [
+          "beekeeper",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q3247151",
+        "label": "Clodomiro Picado",
+        "description": "Costa Rican scientist (1887-1944)",
+        "confidence": 0.3,
+        "occupations": [
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q66459178",
+        "label": "Adriana Marais",
+        "description": "South African physicist",
+        "confidence": 0.3,
+        "occupations": [
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q27606872",
+        "label": "Miriam Friedman Menkin",
+        "description": "Latvian-American researcher (1901-1992)",
+        "confidence": 0.3,
+        "occupations": [
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q6480432",
+        "label": "Lalji Singh",
+        "description": "Indian scientist",
+        "confidence": 0.3,
+        "occupations": [
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q2625193",
+        "label": "Mārtiņš Roze",
+        "description": "Member of the Saeima, Latvia's parliament (1964-2012)",
+        "confidence": 0.3,
+        "occupations": [
+          "photographer",
+          "politician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q3038025",
+        "label": "Douglas A. Melton",
+        "description": "American medical researcher",
+        "confidence": 0.3,
+        "occupations": [
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q6370108",
+        "label": "Karen Vousden",
+        "description": "British medical researcher",
+        "confidence": 0.3,
+        "occupations": [
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q13414771",
+        "label": "Jairo Mora Sandoval",
+        "description": "Costa Rican environmentalist (1987-2013)",
+        "confidence": 0.3,
+        "occupations": [
+          "environmentalist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q3313052",
+        "label": "Miha Valič",
+        "description": "Slovenian mountaineer (1978-2008)",
+        "confidence": 0.3,
+        "occupations": [
+          "explorer",
+          "biologist",
+          "mountaineer"
+        ]
+      }
+    ],
+    "likely_biologist": [
+      {
+        "qid": "Q253407",
+        "label": "Donna Haraway",
+        "description": "American philosopher, scholar in the field of science and technology studies (born 1944)",
+        "confidence": 0.35,
+        "occupations": [
+          "non-fiction writer",
+          "university teacher",
+          "historian",
+          "sociologist",
+          "feminist",
+          "philosopher",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q315414",
+        "label": "Israel Gelfand",
+        "description": "Soviet-American mathematician",
+        "confidence": 0.5,
+        "occupations": [
+          "university teacher",
+          "mathematician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q374117",
+        "label": "Jacob Bronowski",
+        "description": "Polish-born British mathematician (1908–1974)",
+        "confidence": 0.5,
+        "occupations": [
+          "humanist",
+          "mathematician",
+          "historian",
+          "inventor",
+          "playwright",
+          "philosopher",
+          "poet",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q60193",
+        "label": "Franz Karl Achard",
+        "description": "German chemist (1753-1821)",
+        "confidence": 0.55,
+        "occupations": [
+          "physicist",
+          "naturalist",
+          "chemist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q19816371",
+        "label": "Maria Vorontsova",
+        "description": "daughter and eldest child of Vladimir Putin",
+        "confidence": 0.5,
+        "occupations": [
+          "lecturer",
+          "geneticist",
+          "endocrinologist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q727227",
+        "label": "Alain Bombard",
+        "description": "French scientist (1924-2005)",
+        "confidence": 0.45,
+        "occupations": [
+          "physician",
+          "politician",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q4795033",
+        "label": "Gladys Kalema-Zikusoka",
+        "description": "Ugandan scientist",
+        "confidence": 0.35,
+        "occupations": [
+          "veterinarian",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q584990",
+        "label": "Louis de Jaucourt",
+        "description": "French philosopher (1704-1779)",
+        "confidence": 0.5,
+        "occupations": [
+          "naturalist",
+          "writer",
+          "physician",
+          "philosopher",
+          "encyclopédistes",
+          "biologist",
+          "scientist"
+        ]
+      },
+      {
+        "qid": "Q272852",
+        "label": "Anne Fausto-Sterling",
+        "description": "American sexologist",
+        "confidence": 0.5,
+        "occupations": [
+          "university teacher",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q466831",
+        "label": "Eugenie Scott",
+        "description": "American anthropologist",
+        "confidence": 0.5,
+        "occupations": [
+          "university teacher",
+          "anthropologist",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q949162",
+        "label": "Alessandro Achillini",
+        "description": "Italian physician and philosopher (1463-1512)",
+        "confidence": 0.5,
+        "occupations": [
+          "anatomist",
+          "university teacher",
+          "physician",
+          "philosopher",
+          "biologist"
+        ]
+      },
+      {
+        "qid": "Q3291849",
+        "label": "Marie-Geneviève-Charlotte Thiroux d'Arconville",
+        "description": "French scientist",
+        "confidence": 0.5,
+        "occupations": [
+          "anatomist",
+          "scholar",
+          "translator",
+          "writer",
+          "philosopher",
+          "poet",
+          "chemist",
+          "illustrator"
+        ]
+      }
+    ]
+  },
+  "anomaly_flag_counts": {
+    "non_biologist": 248,
+    "unverified": 125,
+    "other_scientist": 113,
+    "birth_century_precision": 97,
+    "mixed_career": 75,
+    "death_conflict_hard": 66,
+    "birth_conflict_hard": 64,
+    "mentor_younger_than_mentee": 19,
+    "scraper_shifted_death_into_birth": 11,
+    "fictional": 5,
+    "birth_decade_precision": 5,
+    "gender_missing": 3,
+    "qid_redirected": 2,
+    "instance_of_missing": 1
+  },
+  "entity_resolution": {
+    "possible_duplicate_pairs": 0,
+    "possible_duplicate_examples": [],
+    "redirected_seed_qids": 2
+  },
+  "mentorship_temporal_anomalies": {
+    "edges": 20,
+    "examples": [
+      {
+        "mentor": "Charles Horton Peck",
+        "mentee": "Mary Elizabeth Banning",
+        "mentor_birth": 1833,
+        "mentee_birth": 1822
+      },
+      {
+        "mentor": "Janusz Bujnicki",
+        "mentee": "Michał Gajda",
+        "mentor_birth": 1975,
+        "mentee_birth": 1959
+      },
+      {
+        "mentor": "Alexis Carrel",
+        "mentee": "Serge Voronoff",
+        "mentor_birth": 1873,
+        "mentee_birth": 1866
+      },
+      {
+        "mentor": "Christine Foyer",
+        "mentee": "James William Cooper",
+        "mentor_birth": 1952,
+        "mentee_birth": 1943
+      },
+      {
+        "mentor": "Joël Bockaert",
+        "mentee": "Michel Didier",
+        "mentor_birth": 1945,
+        "mentee_birth": 1940
+      },
+      {
+        "mentor": "Chantal Jaquet",
+        "mentee": "Henri Atlan",
+        "mentor_birth": 1956,
+        "mentee_birth": 1931
+      },
+      {
+        "mentor": "Henry John Elwes",
+        "mentee": "Mary De la Beche Nicholl",
+        "mentor_birth": 1846,
+        "mentee_birth": 1839
+      },
+      {
+        "mentor": "Philippe Bouchet",
+        "mentee": "Bertrand Richer de Forges",
+        "mentor_birth": 1953,
+        "mentee_birth": 1948
+      },
+      {
+        "mentor": "Robert Koch",
+        "mentee": "Bernhard Eduard Otto Körber",
+        "mentor_birth": 1843,
+        "mentee_birth": 1837
+      },
+      {
+        "mentor": "Carlos M. Duarte",
+        "mentee": "Michael Weinzierl",
+        "mentor_birth": 1960,
+        "mentee_birth": 1950
+      }
+    ]
+  },
+  "coverage_bias": {
+    "gender_seed": {
+      "male": 3952,
+      "female": 1414,
+      "trans woman": 4,
+      "trans man": 3,
+      "unknown": 3,
+      "two-spirit": 1,
+      "non-binary": 1,
+      "genderfluid": 1
+    },
+    "female_pct_seed": 26.3
+  }
+}

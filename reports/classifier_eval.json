@@ -1,0 +1,65 @@
+{
+  "test": {
+    "n": 30,
+    "accuracy": 0.7,
+    "precision_not_biologist": 0.9,
+    "recall_not_biologist": 0.529,
+    "population_weighted_accuracy": 0.796,
+    "unambiguous_only": {
+      "n": 21,
+      "accuracy": 0.857,
+      "precision_not_biologist": 1.0,
+      "recall_not_biologist": 0.667
+    },
+    "per_category_accuracy": {
+      "likely_biologist": 0.8,
+      "mixed_career": 0.2,
+      "non_biologist": 1.0,
+      "other_scientist": 0.8,
+      "unverified": 0.6,
+      "verified_biologist": 0.8
+    },
+    "errors": [
+      "Jeffrey Zink (predicted verified_biologist; gold not biologist, ambiguous)",
+      "Antoine B\u00e9champ (predicted likely_biologist; gold not biologist, ambiguous)",
+      "Jean Vieuchange (predicted mixed_career; gold not biologist)",
+      "Georges Beuchat (predicted unverified; gold not biologist)",
+      "Frederick Wilson (predicted mixed_career; gold not biologist, ambiguous)",
+      "Cristina Garmendia (predicted mixed_career; gold not biologist, ambiguous)",
+      "Raymond Gosling (predicted other_scientist; gold biologist, ambiguous)",
+      "Joseph Lord (predicted unverified; gold not biologist)",
+      "Bruce Hyer (predicted mixed_career; gold not biologist, ambiguous)"
+    ]
+  },
+  "dev": {
+    "n": 53,
+    "accuracy": 0.887,
+    "precision_not_biologist": 0.857,
+    "recall_not_biologist": 0.857,
+    "population_weighted_accuracy": 0.979,
+    "unambiguous_only": {
+      "n": 44,
+      "accuracy": 0.955,
+      "precision_not_biologist": 1.0,
+      "recall_not_biologist": 0.882
+    },
+    "per_category_accuracy": {
+      "fictional": 1.0,
+      "likely_biologist": 1.0,
+      "mixed_career": 0.5,
+      "non_biologist": 0.7,
+      "other_scientist": 1.0,
+      "unverified": 1.0,
+      "verified_biologist": 1.0
+    },
+    "errors": [
+      "Tom Mustill (predicted mixed_career; gold not biologist)",
+      "Eugen von Ransonnet (predicted non_biologist; gold biologist, ambiguous)",
+      "Clemens Arvay (predicted mixed_career; gold not biologist)",
+      "Eugene Sledge (predicted non_biologist; gold biologist, ambiguous)",
+      "Nicolae Cajal (predicted non_biologist; gold biologist, ambiguous)",
+      "Maya Fern\u00e1ndez (predicted mixed_career; gold not biologist, ambiguous)"
+    ]
+  },
+  "sampling": "Both splits are stratified random samples by predicted category, labelled blind from the Wikidata description + Wikipedia intro. dev (8/category, seed 42) was used to tune the rules; test (5/category, seed 7, disjoint) was drawn and labelled after tuning and is the honest estimate. Label = biology research/practice is a substantial part of the notable career (a biology degree alone does not count)."
+}

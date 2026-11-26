@@ -36,6 +36,8 @@ ignore = ["D100", "D104", "D105", "D107", "D203", "D213"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D"]
+# write_markdown() holds a long Markdown template; wrapping it would change the output.
+"src/kg/validate.py" = ["E501"]
 
 [tool.black]
 line-length = 100
