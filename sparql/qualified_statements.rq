@@ -1,0 +1,16 @@
+# Statements whose qualifiers matter: P69 educated at, P108 employer (P580 start /
+# P582 end), P166 award received (P585 point in time). Deprecated rank excluded.
+SELECT ?item ?prop ?value ?start ?end ?pointInTime ?rank WHERE {
+  VALUES ?item { {{ITEMS}} }
+  VALUES (?prop ?p ?ps) {
+    (wd:P69  p:P69  ps:P69)
+    (wd:P108 p:P108 ps:P108)
+    (wd:P166 p:P166 ps:P166)
+  }
+  ?item ?p ?st .
+  ?st ?ps ?value ; wikibase:rank ?rank .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  OPTIONAL { ?st pq:P580 ?start . }
+  OPTIONAL { ?st pq:P582 ?end . }
+  OPTIONAL { ?st pq:P585 ?pointInTime . }
+}

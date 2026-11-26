@@ -16,6 +16,7 @@ import logging
 import re
 import urllib.parse
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -133,6 +134,51 @@ def _date_dict(d: ParsedDate | None) -> dict[str, Any] | None:
     }
 
 
+@dataclass(frozen=True)
+class LifeFacts:
+    """Point-estimate years, vital status and plausibility flags derived from dates."""
+
+    birth_year: int | None
+    death_year: int | None
+    vital: str
+    lifespan: int | None
+    flags: list[str]
+
+
+def life_facts(birth: ParsedDate | None, death: ParsedDate | None) -> LifeFacts:
+    """Derive usable years, vital status and plausibility flags from canonical dates.
+
+    Only day/month/year precision dates yield point-estimate years; coarser values
+    (decade, century, …) are kept elsewhere but not used for lifespan or living status.
+    """
+    flags: list[str] = []
+    by = birth.usable_year if birth else None
+    dy = death.usable_year if death else None
+    recent = by is not None and by > REFERENCE_YEAR - MIN_PLAUSIBLE_AGE_LIVING
+    if recent:
+        flags.append("birth_implausibly_recent")
+    if death is not None:
+        vital = "deceased"
+    elif recent:
+        vital = "unknown"
+    elif by is not None and by >= LIKELY_LIVING_MIN_BIRTH_YEAR:
+        vital = "likely_living"
+    elif by is not None:
+        vital = "death_unknown"
+        flags.append("death_missing_presumed_deceased")
+    else:
+        vital = "unknown"
+
+    lifespan = dy - by if (by is not None and dy is not None) else None
+    if lifespan is not None and lifespan < 0:
+        flags.append("death_before_birth")
+    if lifespan is not None and 0 <= lifespan < MIN_PLAUSIBLE_LIFESPAN:
+        flags.append("lifespan_implausibly_short")
+    if lifespan is not None and lifespan > MAX_PLAUSIBLE_LIFESPAN:
+        flags.append("lifespan_implausible")
+    return LifeFacts(by, dy, vital, lifespan, flags)
+
+
 # --------------------------------------------------------------------------- core
 
 
@@ -201,31 +247,9 @@ def deduplicate(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         if death_conflict != "none":
             flags.append(f"death_conflict_{death_conflict}")
 
-        # Century-precision years are not usable as point estimates.
-        by = birth.year if birth and birth.precision in ("day", "year") else None
-        dy = death.year if death and death.precision in ("day", "year") else None
-        recent = by is not None and by > REFERENCE_YEAR - MIN_PLAUSIBLE_AGE_LIVING
-        if recent:
-            flags.append("birth_implausibly_recent")
-        if death is not None:
-            vital = "deceased"
-        elif recent:
-            vital = "unknown"
-        elif by is not None and by >= LIKELY_LIVING_MIN_BIRTH_YEAR:
-            vital = "likely_living"
-        elif by is not None:
-            vital = "death_unknown"
-            flags.append("death_missing_presumed_deceased")
-        else:
-            vital = "unknown"
-
-        lifespan = dy - by if (by is not None and dy is not None) else None
-        if lifespan is not None and lifespan < 0:
-            flags.append("death_before_birth")
-        if lifespan is not None and 0 <= lifespan < MIN_PLAUSIBLE_LIFESPAN:
-            flags.append("lifespan_implausibly_short")
-        if lifespan is not None and lifespan > MAX_PLAUSIBLE_LIFESPAN:
-            flags.append("lifespan_implausible")
+        life = life_facts(birth, death)
+        flags.extend(life.flags)
+        by, dy, vital, lifespan = life.birth_year, life.death_year, life.vital, life.lifespan
 
         canonical_url = urls[0] if urls else None
         disamb = wikipedia_disambiguator(canonical_url)

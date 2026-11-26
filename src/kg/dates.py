@@ -20,9 +20,30 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-Precision = Literal["day", "year", "century", "unknown"]
+Precision = Literal["day", "month", "year", "decade", "century", "millennium", "unknown"]
 
-PRECISION_RANK: dict[str, int] = {"day": 3, "year": 2, "century": 1, "unknown": 0}
+PRECISION_RANK: dict[str, int] = {
+    "day": 6,
+    "month": 5,
+    "year": 4,
+    "decade": 3,
+    "century": 2,
+    "millennium": 1,
+    "unknown": 0,
+}
+
+# Wikibase timePrecision codes -> our labels (codes < 6 are coarser than millennium).
+WIKIDATA_PRECISION: dict[int, Precision] = {
+    11: "day",
+    10: "month",
+    9: "year",
+    8: "decade",
+    7: "century",
+    6: "millennium",
+}
+
+# Precisions fine enough to use a date as a point estimate (lifespans, survival, age).
+USABLE_PRECISIONS: frozenset[str] = frozenset({"day", "month", "year"})
 
 MONTHS: dict[str, int] = {
     m: i
@@ -65,6 +86,9 @@ class ParsedDate(BaseModel):
     is_bce: bool = False
     jan1_downgraded: bool = False
     zero_padded_year: bool = False
+    source: Literal["scrape", "wikidata"] = "scrape"
+    rank: Literal["preferred", "normal", "deprecated"] | None = None
+    calendar: Literal["gregorian", "julian"] | None = None
 
     @property
     def sort_key(self) -> tuple[int, int, int]:
@@ -78,9 +102,22 @@ class ParsedDate(BaseModel):
         y = f"{abs(self.year)} BCE" if self.is_bce else str(self.year)
         if self.precision == "day":
             return f"{self.year:04d}-{self.month:02d}-{self.day:02d}"
+        if self.precision == "month":
+            return f"{self.year:04d}-{self.month:02d}"
+        if self.precision == "decade":
+            return f"{abs(self.year) // 10 * 10}s" + (" BCE" if self.is_bce else "")
         if self.precision == "century":
-            return f"{_century_label(self.year)} (century precision?)"
+            suspect = " (century precision?)" if self.source == "scrape" else ""
+            return f"{_century_label(self.year)}{suspect}"
+        if self.precision == "millennium":
+            m = (abs(self.year) - 1) // 1000 + 1
+            return f"millennium {m}" + (" BCE" if self.is_bce else "")
         return f"c. {y}"
+
+    @property
+    def usable_year(self) -> int | None:
+        """Year if precise enough for point estimates (day/month/year), else ``None``."""
+        return self.year if self.precision in USABLE_PRECISIONS else None
 
 
 def _century_label(year: int) -> str:
@@ -166,3 +203,98 @@ def choose_canonical(candidates: list[ParsedDate]) -> tuple[ParsedDate | None, s
     day_level = {d.sort_key for d in uniq if d.precision == "day"}
     conflict = "precision" if len(years) == 1 and len(day_level) <= 1 else "hard"
     return best[0], conflict
+
+
+_WD_TIME_RE = re.compile(r"^(?P<sign>[+-]?)(?P<y>\d{1,})-(?P<m>\d{2})-(?P<d>\d{2})T")
+_RANKS = {"PreferredRank": "preferred", "NormalRank": "normal", "DeprecatedRank": "deprecated"}
+
+
+def _str_or_none(v: object) -> str | None:
+    """Return ``v`` if it is a non-empty string (pandas NaN / None -> ``None``)."""
+    return v if isinstance(v, str) and v else None
+
+
+def from_wikidata(
+    time: object,
+    precision_code: object,
+    rank: object = None,
+    calendar: object = None,
+) -> ParsedDate | None:
+    """Build a :class:`ParsedDate` from a WDQS ``wikibase:timeValue`` + precision.
+
+    ``rank`` / ``calendar`` may be full IRIs (``http://wikiba.se/ontology#NormalRank``,
+    ``…/Q1985727`` Gregorian, ``…/Q1985786`` Julian). Returns ``None`` for
+    unknown-value / no-value statements (no ``time``).
+    """
+    time, rank, calendar = _str_or_none(time), _str_or_none(rank), _str_or_none(calendar)
+    if time is None:
+        return None
+    m = _WD_TIME_RE.match(time)
+    if not m:
+        return ParsedDate(raw=time, source="wikidata")
+    year = int(m.group("y")) * (-1 if m.group("sign") == "-" else 1)
+    try:
+        code = int(str(precision_code))
+    except ValueError:
+        code = -1
+    prec: Precision = WIKIDATA_PRECISION.get(code, "unknown")
+    month = int(m.group("m")) if prec in ("day", "month") else None
+    day = int(m.group("d")) if prec == "day" else None
+    rank_l = _RANKS.get(rank.rsplit("#", 1)[-1]) if rank else None
+    cal = None
+    if calendar:
+        cal = "julian" if calendar.endswith("Q1985786") else "gregorian"
+    return ParsedDate(
+        raw=time,
+        year=year,
+        month=month,
+        day=day,
+        precision=prec,
+        is_bce=year < 0,
+        source="wikidata",
+        rank=rank_l,  # type: ignore[arg-type]
+        calendar=cal,  # type: ignore[arg-type]
+    )
+
+
+def resolve_wikidata(statements: list[ParsedDate]) -> tuple[ParsedDate | None, str]:
+    """Resolve multiple Wikidata date statements to one canonical value.
+
+    Rules, in order: drop deprecated rank; if any statement is *preferred*, choose among
+    those only (``"resolved_by_rank"`` when that eliminates rivals); then best precision;
+    then earliest. Returned conflict type is ``none`` / ``resolved_by_rank`` /
+    ``precision`` (values agree at the coarsest precision) / ``hard``.
+    """
+    live = [s for s in statements if s.rank != "deprecated" and s.year is not None]
+    if not live:
+        return None, "none"
+    distinct = {(s.year, s.month, s.day, s.precision) for s in live}
+    preferred = [s for s in live if s.rank == "preferred"]
+    pool = preferred or live
+    best = sorted(pool, key=lambda d: (-PRECISION_RANK[d.precision], d.sort_key))[0]
+    if len(distinct) == 1:
+        return best, "none"
+    if preferred and len({(s.year, s.month, s.day) for s in preferred}) == 1:
+        return best, "resolved_by_rank"
+    return best, ("precision" if _agree_at_coarsest(live) else "hard")
+
+
+def _agree_at_coarsest(dates: list[ParsedDate]) -> bool:
+    """Return True if all dates coincide when truncated to the coarsest precision present."""
+    coarsest = min(PRECISION_RANK[d.precision] for d in dates)
+
+    def trunc(d: ParsedDate) -> tuple[int | None, ...]:
+        y = d.year or 0
+        if coarsest >= PRECISION_RANK["day"]:
+            return (y, d.month, d.day)
+        if coarsest >= PRECISION_RANK["month"]:
+            return (y, d.month)
+        if coarsest >= PRECISION_RANK["year"]:
+            return (y,)
+        if coarsest >= PRECISION_RANK["decade"]:
+            return (y // 10,)
+        if coarsest >= PRECISION_RANK["century"]:
+            return ((y - 1) // 100,)
+        return ((y - 1) // 1000,)
+
+    return len({trunc(d) for d in dates}) == 1

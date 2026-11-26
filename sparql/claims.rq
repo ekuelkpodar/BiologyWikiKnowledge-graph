@@ -1,0 +1,10 @@
+# Truthy (best-rank) simple claims, long format: one row per (item, property, value).
+# P31 instance of, P21 sex/gender, P27 citizenship, P106 occupation, P101 field of work,
+# P19/P20 place of birth/death, P184 doctoral advisor, P185 doctoral student,
+# P1066 student of, P802 student, P737 influenced by, P800 notable work.
+SELECT ?item ?prop ?value WHERE {
+  VALUES ?item { {{ITEMS}} }
+  VALUES ?prop { wdt:P31 wdt:P21 wdt:P27 wdt:P106 wdt:P101 wdt:P19 wdt:P20
+                 wdt:P184 wdt:P185 wdt:P1066 wdt:P802 wdt:P737 wdt:P800 }
+  ?item ?prop ?value .
+}

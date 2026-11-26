@@ -1,0 +1,832 @@
+{
+  "seed": {
+    "people_in": 5379,
+    "redirected_qids": 2,
+    "redirect_examples": {
+      "Q108280792": "Q85264576",
+      "Q133855141": "Q133280347"
+    },
+    "seed_after_redirect_merge": 5379,
+    "not_found_in_wikidata": 0
+  },
+  "one_hop_expansion": {
+    "people_added": 2711,
+    "humans_added": 2711,
+    "note": "Mentors, students and influences of seed people that are not in the seed (in_seed=false). Their own mentors are NOT expanded (one hop only)."
+  },
+  "coverage_seed": {
+    "instance_of": {
+      "people": 5378,
+      "pct": 100.0
+    },
+    "sex_or_gender": {
+      "people": 5376,
+      "pct": 99.9
+    },
+    "citizenship": {
+      "people": 4442,
+      "pct": 82.6
+    },
+    "occupation": {
+      "people": 5378,
+      "pct": 100.0
+    },
+    "field_of_work": {
+      "people": 2221,
+      "pct": 41.3
+    },
+    "place_of_birth": {
+      "people": 3751,
+      "pct": 69.7
+    },
+    "place_of_death": {
+      "people": 1848,
+      "pct": 34.4
+    },
+    "notable_work": {
+      "people": 176,
+      "pct": 3.3
+    },
+    "educated_at": {
+      "people": 4024,
+      "pct": 74.8
+    },
+    "employer": {
+      "people": 3450,
+      "pct": 64.1
+    },
+    "award_received": {
+      "people": 2633,
+      "pct": 48.9
+    },
+    "any_mentorship_edge": {
+      "people": 1159,
+      "pct": 21.5
+    },
+    "enwiki_url": {
+      "people": 5371,
+      "pct": 99.9
+    },
+    "wikipedia_intro": {
+      "people": 5314,
+      "pct": 98.8
+    }
+  },
+  "edges": {
+    "claims_total": 74936,
+    "claims_by_prop": {
+      "occupation": 24310,
+      "instance_of": 8101,
+      "sex_or_gender": 7753,
+      "field_of_work": 7471,
+      "citizenship": 7080,
+      "doctoral_student": 5403,
+      "place_of_birth": 5134,
+      "doctoral_advisor": 3165,
+      "place_of_death": 2802,
+      "student": 1015,
+      "student_of": 979,
+      "influenced_by": 932,
+      "notable_work": 791
+    },
+    "qualified_by_prop": {
+      "award_received": 12502,
+      "educated_at": 11005,
+      "employer": 10082
+    },
+    "employer_statements_with_start_or_end": 3811,
+    "award_statements_with_year": 9051,
+    "mentorship_edges": {
+      "advised": 2401,
+      "taught": 667,
+      "influenced": 419
+    },
+    "mentorship_edges_seed_to_seed": 250,
+    "entities": 14015,
+    "entities_with_coordinates": 7074
+  },
+  "dates": {
+    "birth_precision": {
+      "day": 3686,
+      "year": 884,
+      "unknown": 684,
+      "century": 97,
+      "month": 23,
+      "decade": 5
+    },
+    "death_precision": {
+      "unknown": 2873,
+      "day": 2335,
+      "year": 155,
+      "month": 13,
+      "century": 3
+    },
+    "birth_conflict": {
+      "none": 4796,
+      "resolved_by_rank": 488,
+      "hard": 64,
+      "precision": 31
+    },
+    "death_conflict": {
+      "none": 5015,
+      "resolved_by_rank": 275,
+      "hard": 66,
+      "precision": 23
+    },
+    "phase1_jan1_births_true_wikidata_precision": {
+      "year": 880,
+      "day": 124,
+      "century": 97,
+      "month": 7,
+      "decade": 5,
+      "unknown": 4
+    },
+    "phase1_century_suspect_births_true_wikidata_precision": {
+      "century": 60,
+      "year": 5,
+      "day": 4,
+      "unknown": 1
+    },
+    "phase1_conflicts": 162,
+    "phase1_conflicts_birth_canonical_changed": 14,
+    "vital_status": {
+      "deceased": 2506,
+      "likely_living": 2100,
+      "unknown": 771,
+      "death_unknown": 2
+    },
+    "birth_implausibly_recent": 0,
+    "lifespan_lt_15": 0,
+    "lifespan_gt_115": 0,
+    "julian_calendar_births": 55,
+    "scraper_column_shift_death_in_birth_column": 11,
+    "scraper_column_shift_note": "When Wikidata has a death date but no birth date, the scraper wrote the death date into the birth column. Detected by comparing with Wikidata; corrected in persons.parquet."
+  },
+  "top_seed": {
+    "instance_of": [
+      {
+        "qid": "Q5",
+        "label": "human",
+        "people": 5373
+      },
+      {
+        "qid": "Q15711870",
+        "label": "animated character",
+        "people": 3
+      },
+      {
+        "qid": "Q1114461",
+        "label": "comics character",
+        "people": 3
+      },
+      {
+        "qid": "Q14831768",
+        "label": "mutate",
+        "people": 2
+      },
+      {
+        "qid": "Q15632617",
+        "label": "fictional human",
+        "people": 2
+      },
+      {
+        "qid": "Q15773347",
+        "label": "film character",
+        "people": 1
+      },
+      {
+        "qid": "Q55740544",
+        "label": "CGI character",
+        "people": 1
+      },
+      {
+        "qid": "Q99669088",
+        "label": "anthropomorphic lizard",
+        "people": 1
+      },
+      {
+        "qid": "Q3855553",
+        "label": "metahuman",
+        "people": 1
+      },
+      {
+        "qid": "Q15773317",
+        "label": "television character",
+        "people": 1
+      }
+    ],
+    "sex_or_gender": [
+      {
+        "qid": "Q6581097",
+        "label": "male",
+        "people": 3954
+      },
+      {
+        "qid": "Q6581072",
+        "label": "female",
+        "people": 1414
+      },
+      {
+        "qid": "Q1052281",
+        "label": "trans woman",
+        "people": 4
+      },
+      {
+        "qid": "Q48270",
+        "label": "non-binary",
+        "people": 4
+      },
+      {
+        "qid": "Q2449503",
+        "label": "trans man",
+        "people": 3
+      },
+      {
+        "qid": "Q301702",
+        "label": "two-spirit",
+        "people": 1
+      },
+      {
+        "qid": "Q18116794",
+        "label": "genderfluid",
+        "people": 1
+      }
+    ],
+    "citizenship": [
+      {
+        "qid": "Q30",
+        "label": "United States",
+        "people": 1432
+      },
+      {
+        "qid": "Q145",
+        "label": "United Kingdom",
+        "people": 362
+      },
+      {
+        "qid": "Q183",
+        "label": "Germany",
+        "people": 361
+      },
+      {
+        "qid": "Q142",
+        "label": "France",
+        "people": 237
+      },
+      {
+        "qid": "Q15180",
+        "label": "Soviet Union",
+        "people": 168
+      },
+      {
+        "qid": "Q16",
+        "label": "Canada",
+        "people": 155
+      },
+      {
+        "qid": "Q174193",
+        "label": "United Kingdom of Great Britain and Ireland",
+        "people": 131
+      },
+      {
+        "qid": "Q668",
+        "label": "India",
+        "people": 131
+      },
+      {
+        "qid": "Q34266",
+        "label": "Russian Empire",
+        "people": 107
+      },
+      {
+        "qid": "Q408",
+        "label": "Australia",
+        "people": 95
+      },
+      {
+        "qid": "Q29999",
+        "label": "Kingdom of the Netherlands",
+        "people": 88
+      },
+      {
+        "qid": "Q29",
+        "label": "Spain",
+        "people": 72
+      },
+      {
+        "qid": "Q39",
+        "label": "Switzerland",
+        "people": 69
+      },
+      {
+        "qid": "Q34",
+        "label": "Sweden",
+        "people": 65
+      },
+      {
+        "qid": "Q17",
+        "label": "Japan",
+        "people": 62
+      }
+    ],
+    "occupation": [
+      {
+        "qid": "Q864503",
+        "label": "biologist",
+        "people": 5368
+      },
+      {
+        "qid": "Q1622272",
+        "label": "university teacher",
+        "people": 1452
+      },
+      {
+        "qid": "Q350979",
+        "label": "zoologist",
+        "people": 759
+      },
+      {
+        "qid": "Q2374149",
+        "label": "botanist",
+        "people": 668
+      },
+      {
+        "qid": "Q1650915",
+        "label": "researcher",
+        "people": 438
+      },
+      {
+        "qid": "Q36180",
+        "label": "writer",
+        "people": 346
+      },
+      {
+        "qid": "Q39631",
+        "label": "physician",
+        "people": 343
+      },
+      {
+        "qid": "Q3055126",
+        "label": "entomologist",
+        "people": 323
+      },
+      {
+        "qid": "Q3126128",
+        "label": "geneticist",
+        "people": 316
+      },
+      {
+        "qid": "Q15839134",
+        "label": "ecologist",
+        "people": 277
+      },
+      {
+        "qid": "Q98544732",
+        "label": "scientific collector",
+        "people": 257
+      },
+      {
+        "qid": "Q82955",
+        "label": "politician",
+        "people": 248
+      },
+      {
+        "qid": "Q2083925",
+        "label": "botanical collector",
+        "people": 247
+      },
+      {
+        "qid": "Q18805",
+        "label": "naturalist",
+        "people": 229
+      },
+      {
+        "qid": "Q2919046",
+        "label": "biochemist",
+        "people": 196
+      },
+      {
+        "qid": "Q1225716",
+        "label": "ornithologist",
+        "people": 178
+      },
+      {
+        "qid": "Q593644",
+        "label": "chemist",
+        "people": 160
+      },
+      {
+        "qid": "Q3640160",
+        "label": "marine biologist",
+        "people": 153
+      },
+      {
+        "qid": "Q901",
+        "label": "scientist",
+        "people": 115
+      },
+      {
+        "qid": "Q15839206",
+        "label": "molecular biologist",
+        "people": 115
+      },
+      {
+        "qid": "Q4205432",
+        "label": "ichthyologist",
+        "people": 103
+      },
+      {
+        "qid": "Q2487799",
+        "label": "mycologist",
+        "people": 102
+      },
+      {
+        "qid": "Q169470",
+        "label": "physicist",
+        "people": 102
+      },
+      {
+        "qid": "Q16271064",
+        "label": "herpetologist",
+        "people": 102
+      },
+      {
+        "qid": "Q121594",
+        "label": "professor",
+        "people": 101
+      }
+    ],
+    "field_of_work": [
+      {
+        "qid": "Q420",
+        "label": "biology",
+        "people": 628
+      },
+      {
+        "qid": "Q441",
+        "label": "botany",
+        "people": 235
+      },
+      {
+        "qid": "Q431",
+        "label": "zoology",
+        "people": 211
+      },
+      {
+        "qid": "Q7150",
+        "label": "ecology",
+        "people": 120
+      },
+      {
+        "qid": "Q7162",
+        "label": "genetics",
+        "people": 107
+      },
+      {
+        "qid": "Q39286",
+        "label": "entomology",
+        "people": 103
+      },
+      {
+        "qid": "Q840400",
+        "label": "evolutionary biology",
+        "people": 102
+      },
+      {
+        "qid": "Q7094",
+        "label": "biochemistry",
+        "people": 100
+      },
+      {
+        "qid": "Q7202",
+        "label": "molecular biology",
+        "people": 99
+      },
+      {
+        "qid": "Q7141",
+        "label": "cell biology",
+        "people": 68
+      },
+      {
+        "qid": "Q7173",
+        "label": "marine biology",
+        "people": 66
+      },
+      {
+        "qid": "Q7193",
+        "label": "microbiology",
+        "people": 63
+      },
+      {
+        "qid": "Q11190",
+        "label": "medicine",
+        "people": 62
+      },
+      {
+        "qid": "Q44703",
+        "label": "ornithology",
+        "people": 58
+      },
+      {
+        "qid": "Q101929",
+        "label": "immunology",
+        "people": 49
+      }
+    ],
+    "employer": [
+      {
+        "qid": "Q13371",
+        "label": "Harvard University",
+        "people": 136
+      },
+      {
+        "qid": "Q168756",
+        "label": "University of California, Berkeley",
+        "people": 81
+      },
+      {
+        "qid": "Q35794",
+        "label": "University of Cambridge",
+        "people": 81
+      },
+      {
+        "qid": "Q41506",
+        "label": "Stanford University",
+        "people": 80
+      },
+      {
+        "qid": "Q34433",
+        "label": "University of Oxford",
+        "people": 58
+      },
+      {
+        "qid": "Q219563",
+        "label": "University of Washington",
+        "people": 55
+      },
+      {
+        "qid": "Q160302",
+        "label": "University of Edinburgh",
+        "people": 51
+      },
+      {
+        "qid": "Q193196",
+        "label": "University College London",
+        "people": 50
+      },
+      {
+        "qid": "Q131252",
+        "label": "University of Chicago",
+        "people": 46
+      },
+      {
+        "qid": "Q49088",
+        "label": "Columbia University",
+        "people": 46
+      },
+      {
+        "qid": "Q270272",
+        "label": "The Rockefeller University",
+        "people": 45
+      },
+      {
+        "qid": "Q49115",
+        "label": "Cornell University",
+        "people": 44
+      },
+      {
+        "qid": "Q49108",
+        "label": "Massachusetts Institute of Technology",
+        "people": 42
+      },
+      {
+        "qid": "Q622664",
+        "label": "University of California, San Diego",
+        "people": 41
+      },
+      {
+        "qid": "Q49112",
+        "label": "Yale University",
+        "people": 40
+      }
+    ],
+    "educated_at": [
+      {
+        "qid": "Q13371",
+        "label": "Harvard University",
+        "people": 228
+      },
+      {
+        "qid": "Q168756",
+        "label": "University of California, Berkeley",
+        "people": 108
+      },
+      {
+        "qid": "Q49115",
+        "label": "Cornell University",
+        "people": 94
+      },
+      {
+        "qid": "Q41506",
+        "label": "Stanford University",
+        "people": 93
+      },
+      {
+        "qid": "Q35794",
+        "label": "University of Cambridge",
+        "people": 86
+      },
+      {
+        "qid": "Q49112",
+        "label": "Yale University",
+        "people": 83
+      },
+      {
+        "qid": "Q34433",
+        "label": "University of Oxford",
+        "people": 69
+      },
+      {
+        "qid": "Q49088",
+        "label": "Columbia University",
+        "people": 69
+      },
+      {
+        "qid": "Q49108",
+        "label": "Massachusetts Institute of Technology",
+        "people": 67
+      },
+      {
+        "qid": "Q230492",
+        "label": "University of Michigan",
+        "people": 64
+      },
+      {
+        "qid": "Q193727",
+        "label": "Johns Hopkins University",
+        "people": 56
+      },
+      {
+        "qid": "Q160302",
+        "label": "University of Edinburgh",
+        "people": 55
+      },
+      {
+        "qid": "Q55044",
+        "label": "LMU Munich",
+        "people": 55
+      },
+      {
+        "qid": "Q838330",
+        "label": "University of Wisconsin–Madison",
+        "people": 54
+      },
+      {
+        "qid": "Q219563",
+        "label": "University of Washington",
+        "people": 50
+      }
+    ],
+    "award": [
+      {
+        "qid": "Q5442484",
+        "label": "Fellow of the American Association for the Advancement of Science",
+        "people": 409
+      },
+      {
+        "qid": "Q15631401",
+        "label": "Fellow of the Royal Society",
+        "people": 273
+      },
+      {
+        "qid": "Q1316544",
+        "label": "Guggenheim Fellowship",
+        "people": 263
+      },
+      {
+        "qid": "Q52382875",
+        "label": "Fellow of the American Academy of Arts and Sciences",
+        "people": 128
+      },
+      {
+        "qid": "Q26268243",
+        "label": "EMBO Membership",
+        "people": 96
+      },
+      {
+        "qid": "Q14906020",
+        "label": "Foreign Member of the Royal Society",
+        "people": 93
+      },
+      {
+        "qid": "Q24081923",
+        "label": "Fellow of the Academy of Medical Sciences",
+        "people": 69
+      },
+      {
+        "qid": "Q1031994",
+        "label": "Canada Gairdner International Award",
+        "people": 68
+      },
+      {
+        "qid": "Q10855271",
+        "label": "Knight of the Legion of Honour",
+        "people": 58
+      },
+      {
+        "qid": "Q5438598",
+        "label": "Fellow of the Royal Society of Edinburgh",
+        "people": 57
+      },
+      {
+        "qid": "Q185493",
+        "label": "Order of Lenin",
+        "people": 54
+      },
+      {
+        "qid": "Q59766793",
+        "label": "Fellow of the Ecological Society of America",
+        "people": 53
+      },
+      {
+        "qid": "Q1543268",
+        "label": "MacArthur Fellows Program",
+        "people": 52
+      },
+      {
+        "qid": "Q80061",
+        "label": "Nobel Prize in Physiology or Medicine",
+        "people": 51
+      },
+      {
+        "qid": "Q833163",
+        "label": "Knight Bachelor",
+        "people": 49
+      }
+    ]
+  },
+  "fame_sitelinks": {
+    "median": 4.0,
+    "p90": 15.0,
+    "max": 281,
+    "top10": [
+      {
+        "qid": "Q1035",
+        "label": "Charles Darwin",
+        "sitelinks": 281.0
+      },
+      {
+        "qid": "Q1043",
+        "label": "Carl Linnaeus",
+        "sitelinks": 216.0
+      },
+      {
+        "qid": "Q529",
+        "label": "Louis Pasteur",
+        "sitelinks": 216.0
+      },
+      {
+        "qid": "Q44461",
+        "label": "Richard Dawkins",
+        "sitelinks": 136.0
+      },
+      {
+        "qid": "Q37970",
+        "label": "Gregor Mendel",
+        "sitelinks": 135.0
+      },
+      {
+        "qid": "Q46795",
+        "label": "Wangari Muta Maathai",
+        "sitelinks": 131.0
+      },
+      {
+        "qid": "Q39607",
+        "label": "Antoine Lavoisier",
+        "sitelinks": 129.0
+      },
+      {
+        "qid": "Q37193",
+        "label": "Robert Koch",
+        "sitelinks": 125.0
+      },
+      {
+        "qid": "Q100948",
+        "label": "Rachel Carson",
+        "sitelinks": 116.0
+      },
+      {
+        "qid": "Q40852",
+        "label": "Edward Jenner",
+        "sitelinks": 114.0
+      }
+    ]
+  },
+  "http": {
+    "wdqs_requests": 0,
+    "wdqs_cache_hits": 263,
+    "wikipedia_requests": 0,
+    "wikipedia_cache_hits": 269,
+    "retries": 0
+  }
+}

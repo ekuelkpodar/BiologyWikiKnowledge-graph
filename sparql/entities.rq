@@ -1,0 +1,11 @@
+# Metadata for non-person entities referenced by claims (places, institutions, fields,
+# awards, occupations, countries, works): label, description, type, country, coords.
+SELECT ?item ?label ?labelMul ?description ?type ?country ?coord WHERE {
+  VALUES ?item { {{ITEMS}} }
+  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) = "en") }
+  OPTIONAL { ?item rdfs:label ?labelMul . FILTER(LANG(?labelMul) = "mul") }
+  OPTIONAL { ?item schema:description ?description . FILTER(LANG(?description) = "en") }
+  OPTIONAL { ?item wdt:P31 ?type . }
+  OPTIONAL { ?item wdt:P17 ?country . }
+  OPTIONAL { ?item wdt:P625 ?coord . }
+}

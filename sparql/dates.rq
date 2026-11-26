@@ -1,0 +1,13 @@
+# Birth (P569) / death (P570) statements WITH precision, rank and calendar model, so
+# conflicting values can be resolved properly. Unknown-value snaks have no timeValue.
+SELECT ?item ?prop ?time ?precision ?rank ?calendar WHERE {
+  VALUES ?item { {{ITEMS}} }
+  VALUES (?prop ?p ?psv) { (wd:P569 p:P569 psv:P569) (wd:P570 p:P570 psv:P570) }
+  ?item ?p ?st .
+  ?st wikibase:rank ?rank .
+  OPTIONAL {
+    ?st ?psv ?v .
+    ?v wikibase:timeValue ?time ; wikibase:timePrecision ?precision ;
+       wikibase:timeCalendarModel ?calendar .
+  }
+}

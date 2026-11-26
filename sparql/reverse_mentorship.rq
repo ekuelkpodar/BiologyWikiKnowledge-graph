@@ -1,0 +1,7 @@
+# Incoming mentorship edges: people anywhere in Wikidata pointing AT the batch items.
+# Catches students who list a seed person as advisor when the advisor lacks P185.
+SELECT ?other ?prop ?item WHERE {
+  VALUES ?item { {{ITEMS}} }
+  VALUES ?prop { wdt:P184 wdt:P185 wdt:P1066 wdt:P802 wdt:P737 }
+  ?other ?prop ?item .
+}
