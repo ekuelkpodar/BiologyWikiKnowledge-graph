@@ -20,6 +20,48 @@ The loaded graph has **22,039 nodes** and **91,153 relationships**:
 | | | ADVISED / STUDENT_OF / INFLUENCED | 2,401 / 667 / 419 |
 | | | AUTHORED | 791 |
 
+## Explore it without Neo4j
+
+`make data && make serve` builds a static explorer and opens it at **http://localhost:8000**.
+It needs no Docker and no database: the whole graph ships as one JSON file (about 4 MB, under
+1 MB compressed) and everything runs in the browser.
+
+- **Browse**: search any node by name; filter people by century of birth, citizenship, field,
+  gender and whether the classifier accepts them as a biologist. Filters live in the URL, so a
+  view can be shared as a link.
+- **Entity pages**: the Wikipedia intro, a drawing of the node's connections, the academic
+  lineage (teachers going back, students going forward) and every relationship with its years.
+- **Rankings**: most influential people, largest academic families, largest schools, and the
+  institutions, awards, fields and birthplaces with the most people.
+- **Find a path**: the shortest chain between any two nodes, e.g. from a living geneticist to
+  Charles Darwin through advisors and teachers.
+- **About & data**: counts, sources, and a download of the graph as Parquet, CSV and RDF
+  (`web/dist/download/biokg-graph.zip`).
+
+To put it online, set *Settings → Pages → Source* to **GitHub Actions** and run the
+`publish-site` workflow. It rebuilds the graph from Wikidata and deploys `web/dist`.
+
+### Graph analytics
+
+`make graph` also computes these and stores them as node properties, so they are available in
+Neo4j, in the download and in the explorer:
+
+| Property | On | Meaning |
+|---|---|---|
+| `degree` | every node | Number of relationships |
+| `influence_score` | people with a mentorship link | PageRank over advisor, teacher and influence links; the mean is 1.0 |
+| `academic_descendants` | same | Students, their students, and so on (advisor and teacher links only) |
+| `academic_generation` | same | Longest recorded chain of teachers above the person |
+| `school_id`, `school_name` | same | Louvain cluster in the mentorship network, named after its top member |
+
+```cypher
+MATCH (p:Person) WHERE p.influence_score IS NOT NULL
+RETURN p.name, p.influence_score, p.academic_descendants, p.school_name
+ORDER BY p.influence_score DESC LIMIT 20
+```
+
+Wikidata records mentorship unevenly, so these numbers describe who is best documented.
+
 ## Screenshots
 
 ### Charles Darwin and everything connected to him
@@ -56,12 +98,13 @@ RETURN p, r, x LIMIT 150
 
 ## Quick start
 
-Requirements: [uv](https://docs.astral.sh/uv/), Docker, and Python 3.11.
+Requirements: [uv](https://docs.astral.sh/uv/), Docker, and Python 3.11. Without Docker, run
+`make data` instead of `make all`: it builds everything except the Neo4j load.
 
 ```bash
 make setup                 # create .venv and install the package with dev tools
 cp .env.example .env       # Neo4j credentials (local-dev defaults)
-make all                   # clean → enrich → validate → graph → rdf → Neo4j up → load → queries
+make all                   # clean → enrich → validate → graph → rdf → Neo4j up → load → queries → site
 ```
 
 Then open Neo4j Browser at **http://localhost:7475** and connect to `neo4j://localhost:7688`
@@ -81,10 +124,11 @@ enrichment from that cache alone.
 | 1. Clean and dedupe the raw CSV | `make clean-data` | `kg.clean` | `data/interim/people_clean.parquet` |
 | 2. Enrich from Wikidata and Wikipedia | `make enrich` | `kg.enrich` | `data/processed/persons.parquet` and related tables |
 | 3. Biologist classifier, anomaly and entity checks | `make validate` | `kg.validate` | `persons_validated.parquet`, [`docs/data_quality.md`](docs/data_quality.md) |
-| 4. Graph model | `make graph` | `kg.graph_model` | `data/processed/graph/{nodes,edges}.parquet` |
+| 4. Graph model and analytics | `make graph` | `kg.graph_model`, `kg.analytics` | `data/processed/graph/{nodes,edges}.parquet`, `summary.json` |
 | 4. Load Neo4j (idempotent) | `make neo4j-up load` | `kg.load_neo4j` | `reports/neo4j_load.json` |
 | 4. Export RDF | `make rdf` | `kg.export_rdf` | `data/processed/rdf/bio_kg_data.ttl` |
 | 4. Example queries | `make queries` | `kg.run_queries` | [`docs/queries.md`](docs/queries.md) |
+| 5. Explorer site and data bundle | `make site` | `kg.export_site` | `web/dist/` |
 
 `make load` loads the graph twice and checks that the second pass changes nothing.
 

@@ -1,0 +1,52 @@
+# Rebuild the graph from Wikidata and publish the explorer to GitHub Pages.
+# One-time setup: Settings → Pages → Source: "GitHub Actions". Optionally set the
+# repository variable WIKIDATA_CONTACT (an email or URL); Wikimedia asks automated
+# clients to identify themselves and may refuse requests that do not.
+name: publish-site
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv venv --python 3.11 && uv pip install -e ".[dev]"
+      - name: Reuse cached Wikidata and Wikipedia responses
+        uses: actions/cache@v4
+        with:
+          path: data/raw/wikidata_cache
+          key: wikidata-cache-${{ github.run_id }}
+          restore-keys: wikidata-cache-
+      - name: Build graph, RDF export and site
+        env:
+          WIKIDATA_CONTACT: ${{ vars.WIKIDATA_CONTACT }}
+        run: make data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biokg-graph
+          path: web/dist/download/biokg-graph.zip
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

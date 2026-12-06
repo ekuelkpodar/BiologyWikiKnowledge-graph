@@ -1,7 +1,10 @@
 PY := uv run python
-.PHONY: all setup clean-data enrich enrich-offline validate graph neo4j-up neo4j-down load rdf queries test lint fmt
+.PHONY: all data setup clean-data enrich enrich-offline validate graph neo4j-up neo4j-down load rdf queries site serve test lint fmt
 
-all: clean-data enrich validate graph rdf neo4j-up load queries
+all: clean-data enrich validate graph rdf neo4j-up load queries site
+
+# Everything that needs no Docker: the graph tables, the RDF export and the explorer site.
+data: clean-data enrich validate graph rdf site
 
 setup:
 	uv venv --python 3.11
@@ -27,7 +30,7 @@ data/processed/persons_validated.parquet: data/processed/persons.parquet src/kg/
 
 ## Phase 4 — graph model, Neo4j load (idempotent), RDF export, example queries
 graph: data/processed/graph/nodes.parquet
-data/processed/graph/nodes.parquet: data/processed/persons_validated.parquet src/kg/graph_model.py
+data/processed/graph/nodes.parquet: data/processed/persons_validated.parquet src/kg/graph_model.py src/kg/analytics.py
 	$(PY) -m kg.graph_model
 
 neo4j-up:
@@ -44,6 +47,13 @@ rdf: graph
 
 queries:
 	$(PY) -m kg.run_queries
+
+## Phase 5 — static explorer + downloadable bundle in web/dist (no Docker, no Neo4j)
+site: graph
+	$(PY) -m kg.export_site
+
+serve: site
+	$(PY) -m http.server 8000 --directory web/dist
 
 test:
 	uv run pytest -q

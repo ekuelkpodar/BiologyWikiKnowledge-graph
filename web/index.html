@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biology Knowledge Graph Explorer</title>
+<meta name="description" content="Search and explore a knowledge graph of biologists built from Wikidata and Wikipedia: people, institutions, awards, fields and academic lineages.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#/">Biology Knowledge Graph</a>
+    <nav aria-label="Sections">
+      <a href="#/" data-nav="browse">Browse</a>
+      <a href="#/rankings" data-nav="rankings">Rankings</a>
+      <a href="#/path" data-nav="path">Find a path</a>
+      <a href="#/about" data-nav="about">About &amp; data</a>
+    </nav>
+    <div class="quick" id="quick"></div>
+  </div>
+</header>
+<main class="wrap" id="view" tabindex="-1">
+  <p class="status" id="boot">Loading the graph…</p>
+</main>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<noscript><p class="wrap">This explorer needs JavaScript. The data is also available as a download: <a href="download/biokg-graph.zip">biokg-graph.zip</a>.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

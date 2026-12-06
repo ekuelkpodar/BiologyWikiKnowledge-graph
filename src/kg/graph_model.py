@@ -35,7 +35,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from kg import SOURCE_DATASET
+from kg import SOURCE_DATASET, analytics
 
 log = logging.getLogger(__name__)
 
@@ -343,6 +343,7 @@ def build(processed: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     if dangling.any():
         log.warning("dropping %d edges with an unknown endpoint", int(dangling.sum()))
         edges = edges[~dangling].reset_index(drop=True)
+    nodes = analytics.add_metrics(nodes, edges)
     return nodes, edges
 
 
@@ -368,6 +369,8 @@ def run(processed: Path, out_dir: Path) -> dict[str, Any]:
     nodes.to_parquet(out_dir / "nodes.parquet", index=False)
     edges.to_parquet(out_dir / "edges.parquet", index=False)
     s = summary(nodes, edges)
+    s["analytics"] = analytics.summary(nodes)
+    (out_dir / "summary.json").write_text(json.dumps(s, indent=2) + "\n")
     log.info("graph model: %s", json.dumps(s))
     return s
 
